@@ -1,0 +1,105 @@
+import 'package:brasil_fields/brasil_fields.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_lilibaby/ui/_core/dialogs/obs_dialog.dart';
+import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
+
+import '../../../_core/helpers/calculate_total.dart';
+import '../../../_core/helpers/detail_types.dart';
+import '../../../models/order.dart';
+import '../../../models/order_item.dart';
+import '../../../providers/main_provider.dart';
+import '../../_core/app_colors.dart';
+import '../dialogs/show_delete_order_dialog.dart';
+import '../dialogs/upinsert_order_dialog.dart';
+
+class HomeListItemWidget extends StatelessWidget {
+  const HomeListItemWidget({super.key, required this.orderModel});
+
+  final OrderModel orderModel;
+
+  @override
+  Widget build(BuildContext context) {
+    final mainProvider = context.read<MainProvider>();
+
+    return ListTile(
+      title: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 8,
+        children: [
+          Row(
+            spacing: 8,
+            children: [
+              if (orderModel.isUrgent)
+                Text(
+                  "[URGENTE]",
+                  style: TextStyle(
+                    color: Colors.red,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              Text(
+                "Pedido de ${orderModel.personClient.name} (${UtilBrasilFields.obterReal(calculateTotal(orderModel.payment))})",
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+          for (OrderItem item in orderModel.listItems)
+            Text(
+              "  - ${mainProvider.getProductDetail(detail: item.item, type: DetailTypes.item)!.name}",
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: AppColors.textDark),
+            ),
+          SizedBox(),
+        ],
+      ),
+      subtitle: SelectableText(
+        "Última edição: ${DateFormat("d 'de' MMMM 'de' yyyy 'às' HH:mm", "pt_BR").format(orderModel.updatedAt)} | ID: ${orderModel.id.substring(0, 6).toUpperCase()}",
+      ),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            onPressed: () {
+              String obs = mainProvider.formatOrderText(orderModel);
+              showObsDialog(context: context, obs: obs);
+            },
+            tooltip: "Copiar texto",
+            iconSize: 36,
+            icon: Icon(Icons.copy),
+          ),
+          IconButton(
+            onPressed: () {
+              //TODO: gerar documento de uma pagina e chamar impressora
+            },
+            tooltip: "Imprimir nota",
+            iconSize: 36,
+            icon: Icon(Icons.print),
+          ),
+          IconButton(
+            onPressed: () {
+              showUpinsertOrderDialog(context, editModel: orderModel);
+            },
+            tooltip: "Editar",
+            iconSize: 36,
+            icon: Icon(Icons.edit, color: Colors.deepOrange),
+          ),
+          IconButton(
+            onPressed: () {
+              onRemove(context);
+            },
+            tooltip: "Remover",
+            iconSize: 36,
+            icon: Icon(Icons.delete, color: Colors.red),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void onRemove(BuildContext context) {
+    showDeleteOrderDialog(context, orderModel);
+  }
+}
