@@ -3,12 +3,13 @@ import 'dart:math';
 import 'package:brasil_fields/brasil_fields.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+
 import '../../../models/address.dart';
 import '../../../models/person_client.dart';
 import '../../../providers/main_provider.dart';
 import '../../_core/dimensions.dart';
 import '../widgets/address_form_fields.dart';
-import 'package:provider/provider.dart';
 
 Future<PersonClient?> showSearchAddPersonDialog(
   BuildContext context, {

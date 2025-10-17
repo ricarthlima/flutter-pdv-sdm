@@ -1,28 +1,30 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 
 import '../_core/helpers/detail_types.dart';
+import '../_core/helpers/export_import_json_file.dart';
 import '../data/storage_data.dart';
+import '../models/local_data.dart';
 import '../models/order.dart';
 import '../models/order_detail.dart';
 import '../models/order_item.dart';
 import '../models/person_client.dart';
 import '../models/product_detail.dart';
 import '../services/local_data_service.dart';
-import '../services/realtime_service.dart';
+import '../services/remote_service.dart';
 
 class MainProvider extends ChangeNotifier {
   Storage storage = Storage.empty();
   List<OrderModel> listOrder = [];
 
-  List<PersonClient> listPersons = [];
+  List<PersonClient> listClients = [];
 
   Future<void> onInitialize() async {
     listOrder = await LocalDataService.instance.readListOrders();
     listOrder.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
 
-    listPersons = await LocalDataService.instance.readListPersons();
+    listClients = await LocalDataService.instance.readListPersons();
   }
 
   Future<void> fillFromRemote(int version) async {
@@ -81,24 +83,24 @@ class MainProvider extends ChangeNotifier {
   }
 
   PersonClient? getClientByCPF(String cpf) {
-    int index = listPersons.indexWhere((e) => e.cpf == cpf);
+    int index = listClients.indexWhere((e) => e.cpf == cpf);
     if (index != -1) {
-      return listPersons[index];
+      return listClients[index];
     }
     return null;
   }
 
   void savePerson(PersonClient personClient) {
-    int index = listPersons.indexWhere((e) => e.cpf == personClient.cpf);
+    int index = listClients.indexWhere((e) => e.cpf == personClient.cpf);
 
     if (index != -1) {
-      listPersons[index] = personClient;
+      listClients[index] = personClient;
     } else {
-      listPersons.add(personClient);
+      listClients.add(personClient);
     }
 
     notifyListeners();
-    LocalDataService.instance.saveListPersons(listPersons);
+    LocalDataService.instance.saveListClients(listClients);
   }
 
   void deleteOrder(OrderModel orderModel) {
@@ -232,86 +234,124 @@ class MainProvider extends ChangeNotifier {
   }
 
   String formatOrderText(OrderModel order, {int leftCol = 40}) {
-    String? pdName(OrderDetail d, DetailTypes t) {
-      if (d.id == null) return d.obs.trim().isEmpty ? null : d.obs;
-      final dynamic pd = getProductDetail(detail: d, type: t);
-      final String? n = (pd?.name ?? pd?.title ?? pd?.label)?.toString();
-      return (n == null || n.trim().isEmpty) ? null : n;
-    }
+    String result = "";
 
-    String? embroideryRight(OrderItem it) {
-      final String name = it.nameEmbroidered.trim();
-      if (name.isEmpty) return null;
-      final String initials = name.characters.first.toUpperCase();
-      final List<String> extras = <String>[];
-      if (it.isInitialFramed) extras.add('SOBREPOSTO');
-      if (it.isCursiveLetter) extras.add('CURSIVA');
-      final String suffix = extras.isEmpty ? '' : ' (${extras.join(', ')})';
-      return '$initials / ${name.toUpperCase()}$suffix';
-    }
+    for (OrderItem orderItem in order.listItems) {
+      ProductDetail? item = getProductDetail(
+        detail: orderItem.item,
+        type: DetailTypes.item,
+      );
 
-    String padRow(String left, String? right) {
-      if (right == null || right.isEmpty) return left;
-      final int w = leftCol <= 0 ? 1 : leftCol;
-      final String l = left.length >= w ? '$left  ' : left.padRight(w);
-      return '$l$right';
-    }
+      ProductDetail? material = getProductDetail(
+        detail: orderItem.material,
+        type: DetailTypes.material,
+      );
 
-    String secondLine(OrderItem it) {
-      final List<String> parts = <String>[];
+      ProductDetail? materialColor = getProductDetail(
+        detail: orderItem.materialColor,
+        type: DetailTypes.materialColor,
+      );
 
-      final String? material = pdName(it.material, DetailTypes.material);
-      final String? materialColor =
-          pdName(it.materialColor, DetailTypes.materialColor);
-      if (material != null) parts.add(material.toUpperCase());
-      if (materialColor != null) parts.add(materialColor.toUpperCase());
+      ProductDetail? texture = getProductDetail(
+        detail: orderItem.texture,
+        type: DetailTypes.texture,
+      );
 
-      final String? band = pdName(it.band, DetailTypes.band);
-      final String? bandColor = pdName(it.bandColor, DetailTypes.bandColor);
+      ProductDetail? pocket = getProductDetail(
+        detail: orderItem.pocket,
+        type: DetailTypes.pocket,
+      );
+
+      ProductDetail? detail = getProductDetail(
+        detail: orderItem.detail,
+        type: DetailTypes.detail,
+      );
+
+      ProductDetail? band = getProductDetail(
+        detail: orderItem.band,
+        type: DetailTypes.band,
+      );
+
+      ProductDetail? bandColor = getProductDetail(
+        detail: orderItem.bandColor,
+        type: DetailTypes.bandColor,
+      );
+
+      ProductDetail? accessory = getProductDetail(
+        detail: orderItem.accessory,
+        type: DetailTypes.accessory,
+      );
+
+      String itemText = "";
+
+      if (item != null) {
+        itemText += item.name;
+      }
+
+      if (orderItem.nameEmbroidered.isNotEmpty) {
+        itemText += "".padRight(20);
+        if (orderItem.isInitialFramed) {
+          itemText += "${orderItem.nameEmbroidered[0]}/";
+        }
+        itemText += "${orderItem.nameEmbroidered} (SOBREPOSTO)";
+      }
+
+      itemText += "\n";
+
+      itemText += "${material?.name ?? ""} ";
+      itemText += "${materialColor?.name ?? ""} ";
+
+      itemText += "${texture?.name ?? ""} ";
+      itemText += "${pocket?.name ?? ""} ";
+      itemText += "${detail?.name ?? ""} ";
+
       if (band != null) {
-        final String tail =
-            bandColor == null ? '' : ' ${bandColor.toUpperCase()}';
-        parts.add('C/ ${band.toUpperCase()}$tail'.trim());
+        itemText += "C/ ${band.name} ";
+        itemText += "${bandColor?.name ?? ""} ";
       }
 
-      final String? texture = pdName(it.texture, DetailTypes.texture);
-      if (texture != null) parts.add('C/ ${texture.toUpperCase()}');
-
-      final String? pocket = pdName(it.pocket, DetailTypes.pocket);
-      if (pocket != null) parts.add('C/ ${pocket.toUpperCase()}');
-
-      final String? detail = pdName(it.detail, DetailTypes.detail);
-      if (detail != null) parts.add('C/ ${detail.toUpperCase()}');
-
-      final String? accessory = pdName(it.accessory, DetailTypes.accessory);
-      if (accessory != null) parts.add('C/ ${accessory.toUpperCase()}');
-
-      return parts.join(' ');
-    }
-
-    final StringBuffer out = StringBuffer();
-
-    for (final OrderItem it in order.listItems) {
-      final String itemName =
-          (pdName(it.item, DetailTypes.item) ?? '').toUpperCase();
-      final String line1 = padRow(itemName, embroideryRight(it));
-      final String line2 = secondLine(it);
-
-      out.writeln(line1);
-      if (line2.isNotEmpty) out.writeln(line2);
-      out.writeln();
-    }
-
-    out.writeln('OBSERVAÇÕES:');
-    for (final OrderItem it in order.listItems) {
-      final String obs = it.obs.trim();
-      if (obs.isNotEmpty) {
-        final String itemName =
-            (pdName(it.item, DetailTypes.item) ?? '').toUpperCase();
-        out.writeln('- $itemName: $obs');
+      if (accessory != null) {
+        itemText += "C/ ${accessory.name} ";
       }
+
+      if (orderItem.obs != "") {
+        itemText += "\n${orderItem.obs}";
+      }
+
+      result += "\n\n$itemText";
     }
 
-    return out.toString().trimRight();
+    result += "\n\nOBSERVAÇÕES:\n";
+    result += order.obs;
+
+    return result.trim().toUpperCase();
+  }
+
+  void exportAllData() async {
+    int localVersion = await LocalDataService.instance.fetchLocalVersion();
+    final localData = LocalData(
+      orders: listOrder,
+      clients: listClients,
+      storage: storage,
+      storageVersion: localVersion,
+    );
+
+    if (kIsWeb) {
+      downloadJson(fileName: 'export_data', jsonString: localData.toJson());
+    } else {
+      downloadJsonWithDialog('export_data', localData.toJson());
+    }
+  }
+
+  void importAllData(String json) {
+    final localData = LocalData.fromJson(json);
+    listOrder = localData.orders;
+    listClients = localData.clients;
+    storage = localData.storage;
+    notifyListeners();
+    LocalDataService.instance.saveListOrders(listOrder);
+    LocalDataService.instance.saveListClients(listClients);
+    LocalDataService.instance
+        .saveStorageLocal(storage, localData.storageVersion);
   }
 }

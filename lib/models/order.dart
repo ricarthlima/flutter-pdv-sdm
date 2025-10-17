@@ -28,6 +28,8 @@ class OrderModel {
 
   Payment payment;
 
+  String obs;
+
   DateTime createdAt;
   DateTime updatedAt;
 
@@ -44,6 +46,7 @@ class OrderModel {
     required this.deliverType,
     required this.listItems,
     required this.payment,
+    required this.obs,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -61,6 +64,7 @@ class OrderModel {
     DeliverType? deliverType,
     List<OrderItem>? listItems,
     Payment? payment,
+    String? obs,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -78,6 +82,7 @@ class OrderModel {
       deliverType: deliverType ?? this.deliverType,
       listItems: listItems ?? this.listItems,
       payment: payment ?? this.payment,
+      obs: obs ?? this.obs,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
@@ -97,6 +102,7 @@ class OrderModel {
       'deliverType': deliverType.toMap(),
       'listItems': listItems.map((x) => x.toMap()).toList(),
       'payment': payment.toMap(),
+      'obs': obs,
       'createdAt': createdAt.millisecondsSinceEpoch,
       'updatedAt': updatedAt.millisecondsSinceEpoch,
     };
@@ -117,9 +123,9 @@ class OrderModel {
       arrivalDate: DateTime.fromMillisecondsSinceEpoch(map['arrivalDate']),
       deliverType: DeliverType.fromMap(map['deliverType']),
       listItems: List<OrderItem>.from(
-        map['listItems']?.map((x) => OrderItem.fromMap(x)),
-      ),
+          map['listItems']?.map((x) => OrderItem.fromMap(x))),
       payment: Payment.fromMap(map['payment']),
+      obs: map['obs'] ?? '',
       createdAt: DateTime.fromMillisecondsSinceEpoch(map['createdAt']),
       updatedAt: DateTime.fromMillisecondsSinceEpoch(map['updatedAt']),
     );
@@ -132,7 +138,7 @@ class OrderModel {
 
   @override
   String toString() {
-    return 'OrderModel(id: $id, isPackage: $isPackage, isPayed: $isPayed, isUrgent: $isUrgent, personClient: $personClient, deliverAddress: $deliverAddress, isSameAddress: $isSameAddress, orderDate: $orderDate, arrivalDate: $arrivalDate, deliverType: $deliverType, listItems: $listItems, payment: $payment, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'OrderModel(id: $id, isPackage: $isPackage, isPayed: $isPayed, isUrgent: $isUrgent, personClient: $personClient, deliverAddress: $deliverAddress, isSameAddress: $isSameAddress, orderDate: $orderDate, arrivalDate: $arrivalDate, deliverType: $deliverType, listItems: $listItems, payment: $payment, obs: $obs, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -152,6 +158,7 @@ class OrderModel {
         other.deliverType == deliverType &&
         listEquals(other.listItems, listItems) &&
         other.payment == payment &&
+        other.obs == obs &&
         other.createdAt == createdAt &&
         other.updatedAt == updatedAt;
   }
@@ -170,6 +177,7 @@ class OrderModel {
         deliverType.hashCode ^
         listItems.hashCode ^
         payment.hashCode ^
+        obs.hashCode ^
         createdAt.hashCode ^
         updatedAt.hashCode;
   }

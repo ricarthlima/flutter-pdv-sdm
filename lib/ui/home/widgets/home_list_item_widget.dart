@@ -1,6 +1,5 @@
 import 'package:brasil_fields/brasil_fields.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_lilibaby/ui/_core/dialogs/obs_dialog.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -10,6 +9,9 @@ import '../../../models/order.dart';
 import '../../../models/order_item.dart';
 import '../../../providers/main_provider.dart';
 import '../../_core/app_colors.dart';
+import '../../_core/dialogs/obs_dialog.dart';
+import '../../_core/helpers/print_pdf.dart';
+import '../../_core/snackbars.dart';
 import '../dialogs/show_delete_order_dialog.dart';
 import '../dialogs/upinsert_order_dialog.dart';
 
@@ -72,7 +74,9 @@ class HomeListItemWidget extends StatelessWidget {
           ),
           IconButton(
             onPressed: () {
-              //TODO: gerar documento de uma pagina e chamar impressora
+              printOrderSlip(orderModel, mainProvider);
+              showWipSnackbar(context,
+                  message: "Funcionalidade em desenvolvimento.");
             },
             tooltip: "Imprimir nota",
             iconSize: 36,

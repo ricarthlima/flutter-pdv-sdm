@@ -1,10 +1,11 @@
 import 'package:brasil_fields/brasil_fields.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '../../../_core/helpers/calculate_total.dart';
 import '../../../models/order.dart';
 import '../../../providers/main_provider.dart';
 import '../../_core/app_colors.dart';
-import 'package:provider/provider.dart';
 
 void showDeleteOrderDialog(BuildContext context, OrderModel orderModel) {
   showDialog(

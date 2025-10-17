@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import '../../../providers/main_provider.dart';
+import '../../_core/snackbars.dart';
+import 'package:provider/provider.dart';
 
+import '../../../_core/helpers/export_import_json_file.dart';
 import '../../_core/widgets/iconed_widget.dart';
 
 class HomeDrawer extends StatelessWidget {
@@ -7,6 +11,8 @@ class HomeDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final mainProvider = context.watch<MainProvider>();
+
     return Drawer(
       width: 500,
       child: Padding(
@@ -27,6 +33,7 @@ class HomeDrawer extends StatelessWidget {
                 dense: true,
                 onTap: () {
                   //TODO: Gerenciar produtos junto ao Firebase
+                  showWipSnackbar(context);
                 },
               ),
               ListTile(
@@ -35,17 +42,27 @@ class HomeDrawer extends StatelessWidget {
                 dense: true,
                 onTap: () {
                   //TODO: Tela de dados dos clientes
+                  showWipSnackbar(context);
                 },
               ),
               ListTile(
                 leading: Icon(Icons.upload),
                 title: Text("Exportar dados"),
                 dense: true,
+                onTap: () {
+                  mainProvider.exportAllData();
+                },
               ),
               ListTile(
                 leading: Icon(Icons.download),
-                title: Text("Importar dados dados"),
+                title: Text("Importar dados"),
                 dense: true,
+                onTap: () async {
+                  String? result = await pickAndReadJson();
+                  if (result != null) {
+                    mainProvider.importAllData(result);
+                  }
+                },
               ),
               Divider(),
               //TODO: Comportamentos aqui

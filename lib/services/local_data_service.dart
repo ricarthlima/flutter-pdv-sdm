@@ -1,11 +1,11 @@
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
-import 'package:flutter_lilibaby/models/person_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/storage_data.dart';
 import '../models/order.dart';
+import '../models/person_client.dart';
 
 abstract class _PrefsKeys {
   static const String version = "LOCAL_VERSION";
@@ -85,7 +85,7 @@ class LocalDataService {
     }
   }
 
-  Future<void> saveListPersons(List<PersonClient> data) async {
+  Future<void> saveListClients(List<PersonClient> data) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setStringList(
         _PrefsKeys.persons, data.map((e) => e.toJson()).toList());

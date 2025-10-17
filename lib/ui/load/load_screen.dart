@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_lilibaby/services/realtime_service.dart';
 import 'package:provider/provider.dart';
 
 import '../../_core/app_routes.dart';
 import '../../providers/main_provider.dart';
 import '../../services/local_data_service.dart';
+import '../../services/remote_service.dart';
 
 class LoadScreen extends StatelessWidget {
   const LoadScreen({super.key});
@@ -52,7 +52,12 @@ class LoadScreen extends StatelessWidget {
     yield "Verificando dados";
     await Future.delayed(Duration(seconds: 1));
 
-    int remoteVersion = await RealtimeService.instance.getRemoteVersion();
+    int remoteVersion = 0;
+
+    try {
+      remoteVersion = await RealtimeService.instance.getRemoteVersion();
+    } catch (e) {}
+
     int localVersion = await LocalDataService.instance.fetchLocalVersion();
 
     bool needToUpdate = (localVersion < remoteVersion);
@@ -60,8 +65,14 @@ class LoadScreen extends StatelessWidget {
     if (needToUpdate) {
       yield "Baixando dados da nuvem";
       await Future.delayed(Duration(seconds: 1));
+      try {
+        await mainController.fillFromRemote(remoteVersion);
+      } catch (e) {
+        yield "Falha ao baixar, lendo arquivos locais";
+        await Future.delayed(Duration(seconds: 1));
 
-      await mainController.fillFromRemote(remoteVersion);
+        await mainController.fillFromLocal();
+      }
     } else {
       yield "Lendo dados locais";
       await Future.delayed(Duration(seconds: 1));

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'widgets/home_drawer.dart';
 import 'package:provider/provider.dart';
 
 import '../../models/order.dart';
 import '../../providers/main_provider.dart';
 import '../_core/app_colors.dart';
 import 'dialogs/upinsert_order_dialog.dart';
+import 'widgets/home_drawer.dart';
 import 'widgets/home_list_item_widget.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -24,7 +24,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final mainController = context.watch<MainProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: Text("Gerenciador de pedidos")),
+      appBar: AppBar(title: Text("Ponto de Venda")),
       drawer: HomeDrawer(),
       floatingActionButton: FloatingActionButton(
         tooltip: "Adicionar pedido",
@@ -88,43 +88,43 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ],
             ),
-
             Expanded(
               child: (mainController.homeSearch != null)
                   ? (mainController.listOrderSearch.isEmpty)
-                        ? Center(child: Text("Nenhum pedido encontrado."))
-                        : ListView.builder(
-                            itemCount: mainController.listOrderSearch.length,
-                            itemBuilder: (context, index) {
-                              OrderModel orderModel =
-                                  mainController.listOrderSearch[index];
-                              return Container(
-                                color: index % 2 == 0
-                                    ? Colors.transparent
-                                    : AppColors.main.withAlpha(15),
-                                padding: EdgeInsets.symmetric(horizontal: 8),
-                                child: HomeListItemWidget(
-                                  orderModel: orderModel,
-                                ),
-                              );
-                            },
-                          )
+                      ? Center(child: Text("Nenhum pedido encontrado."))
+                      : ListView.builder(
+                          itemCount: mainController.listOrderSearch.length,
+                          itemBuilder: (context, index) {
+                            OrderModel orderModel =
+                                mainController.listOrderSearch[index];
+                            return Container(
+                              color: index % 2 == 0
+                                  ? Colors.transparent
+                                  : AppColors.main.withAlpha(15),
+                              padding: EdgeInsets.symmetric(horizontal: 8),
+                              child: HomeListItemWidget(
+                                orderModel: orderModel,
+                              ),
+                            );
+                          },
+                        )
                   : (mainController.listOrder.isEmpty)
-                  ? Center(child: Text("Ainda nenhum pedido, vamos adicionar!"))
-                  : ListView.builder(
-                      itemCount: mainController.currentListCount,
-                      itemBuilder: (context, index) {
-                        OrderModel orderModel = mainController
-                            .listOrder[mainController.indexPage + index];
-                        return Container(
-                          color: index % 2 == 0
-                              ? Colors.transparent
-                              : AppColors.main.withAlpha(15),
-                          padding: EdgeInsets.symmetric(horizontal: 8),
-                          child: HomeListItemWidget(orderModel: orderModel),
-                        );
-                      },
-                    ),
+                      ? Center(
+                          child: Text("Ainda nenhum pedido, vamos adicionar!"))
+                      : ListView.builder(
+                          itemCount: mainController.currentListCount,
+                          itemBuilder: (context, index) {
+                            OrderModel orderModel = mainController
+                                .listOrder[mainController.indexPage + index];
+                            return Container(
+                              color: index % 2 == 0
+                                  ? Colors.transparent
+                                  : AppColors.main.withAlpha(15),
+                              padding: EdgeInsets.symmetric(horizontal: 8),
+                              child: HomeListItemWidget(orderModel: orderModel),
+                            );
+                          },
+                        ),
             ),
             if (mainController.homeSearch == null)
               Row(
@@ -152,8 +152,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   IconButton(
-                    onPressed:
-                        (mainController.currentHomePage + 1 <
+                    onPressed: (mainController.currentHomePage + 1 <
                             mainController.totalHomePages)
                         ? () {
                             mainController.nextHomePage();

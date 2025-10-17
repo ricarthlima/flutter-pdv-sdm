@@ -2,27 +2,27 @@ import 'dart:math';
 
 import 'package:brasil_fields/brasil_fields.dart';
 import 'package:flutter/material.dart';
-import '../../../_core/helpers/calculate_total.dart';
-import '../../../models/address.dart';
-import '../../../models/person_client.dart';
-import 'search_add_person_dialog.dart';
-import '../widgets/address_form_fields.dart';
-import '../../../_core/helpers/detail_types.dart';
-import '../../../models/order_item.dart';
-import '../../_core/dialogs/pick_datetime_dialog.dart';
-import 'upinsert_item_dialog.dart';
-import '../../_core/widgets/named_widget.dart';
-import '../widgets/payment_item_widget.dart';
 import 'package:intl/intl.dart';
-import '../../../models/enums/deliver_type.dart';
-import '../../../models/order.dart';
-import '../../../models/payment.dart';
-import '../../_core/app_colors.dart';
-import '../../_core/dimensions.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../_core/helpers/calculate_total.dart';
+import '../../../_core/helpers/detail_types.dart';
+import '../../../models/address.dart';
+import '../../../models/enums/deliver_type.dart';
+import '../../../models/order.dart';
+import '../../../models/order_item.dart';
+import '../../../models/payment.dart';
+import '../../../models/person_client.dart';
 import '../../../providers/main_provider.dart';
+import '../../_core/app_colors.dart';
+import '../../_core/dialogs/pick_datetime_dialog.dart';
+import '../../_core/dimensions.dart';
+import '../../_core/widgets/named_widget.dart';
+import '../widgets/address_form_fields.dart';
+import '../widgets/payment_item_widget.dart';
+import 'search_add_person_dialog.dart';
+import 'upinsert_item_dialog.dart';
 
 Future<void> showUpinsertOrderDialog(
   BuildContext context, {
@@ -78,6 +78,7 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
     payment: Payment(),
     createdAt: DateTime.now(),
     updatedAt: DateTime.now(),
+    obs: "",
   );
 
   ScrollController scrollController = ScrollController();
@@ -100,6 +101,8 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
   final _neighborController = TextEditingController();
   final _cityController = TextEditingController();
   final _stateController = TextEditingController();
+
+  final _obsController = TextEditingController();
 
   @override
   void initState() {
@@ -129,6 +132,7 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
           _stateController.text = widget.editModel!.deliverAddress!.state;
         }
 
+        _obsController.text = widget.editModel!.obs;
         setState(() {});
       }
     });
@@ -178,7 +182,9 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                                   ),
                                   TextSpan(text: widget.editModel!.id),
                                 ],
-                                style: Theme.of(context).textTheme.bodySmall
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall
                                     ?.copyWith(color: AppColors.textDark),
                               ),
                               textAlign: TextAlign.start,
@@ -209,9 +215,9 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                                 onPressed: () async {
                                   PersonClient? result =
                                       await showSearchAddPersonDialog(
-                                        context,
-                                        personEdit: personClient,
-                                      );
+                                    context,
+                                    personEdit: personClient,
+                                  );
                                   if (result != null) {
                                     personClient = result;
                                     _clientController.text =
@@ -249,7 +255,6 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                                               label: "$i",
                                             ),
                                         ],
-
                                         onSelected: (value) {
                                           editAmountItem(item, value);
                                         },
@@ -259,11 +264,11 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                                         child: Text(
                                           (item.item.id != null)
                                               ? mainProvider
-                                                    .getProductDetail(
-                                                      detail: item.item,
-                                                      type: DetailTypes.item,
-                                                    )!
-                                                    .name
+                                                  .getProductDetail(
+                                                    detail: item.item,
+                                                    type: DetailTypes.item,
+                                                  )!
+                                                  .name
                                               : "Sem item",
                                         ),
                                       ),
@@ -308,7 +313,6 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                             "Entrega",
                             style: Theme.of(context).textTheme.titleSmall,
                           ),
-
                           CheckboxListTile(
                             value: orderModel.isUrgent,
                             title: Text(
@@ -340,9 +344,9 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                                   onPressed: () async {
                                     DateTime? result =
                                         await showDateTimePickDialog(
-                                          context: context,
-                                          pickTime: false,
-                                        );
+                                      context: context,
+                                      pickTime: false,
+                                    );
                                     if (result != null) {
                                       setState(() {
                                         orderModel.orderDate = result;
@@ -374,9 +378,9 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                                   onPressed: () async {
                                     DateTime? result =
                                         await showDateTimePickDialog(
-                                          context: context,
-                                          pickTime: false,
-                                        );
+                                      context: context,
+                                      pickTime: false,
+                                    );
                                     if (result != null) {
                                       setState(() {
                                         orderModel.arrivalDate = result;
@@ -447,17 +451,14 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                             ),
                           ),
                           Divider(),
-
                           Text(
                             "Pagamento",
                             style: Theme.of(context).textTheme.titleSmall,
                           ),
-
                           PaymentItemWidget(
                             controller: _cashController,
                             checkboxValue: orderModel.payment.cash != null,
                             title: "Dinheiro",
-
                             onChangeField: (value) {
                               setState(() {
                                 orderModel.payment.cash = value;
@@ -556,6 +557,16 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                               ),
                             ],
                           ),
+                          TextFormField(
+                            controller: _obsController,
+                            maxLines: 6,
+                            decoration: InputDecoration(
+                              label: Text("Observações"),
+                            ),
+                            onChanged: (value) {
+                              orderModel.obs = value;
+                            },
+                          )
                         ],
                       ),
                     ),

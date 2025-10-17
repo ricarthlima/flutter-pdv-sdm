@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 Future<void> showObsDialog({
   required BuildContext context,
@@ -8,6 +9,7 @@ Future<void> showObsDialog({
     context: context,
     builder: (context) {
       return Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
         child: _ObsDialog(obs: obs),
       );
     },
@@ -43,17 +45,29 @@ class _ObsDialogState extends State<_ObsDialog> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 16,
         children: [
-          TextFormField(
-            controller: obsController,
-            maxLines: null,
-          ),
+          SelectableText(obsController.text),
+          // TextFormField(
+          //   controller: obsController,
+          //   maxLines: null,
+          // ),
           ElevatedButton.icon(
-            onPressed: () {},
+            onPressed: () {
+              copy();
+            },
             icon: Icon(Icons.copy),
             label: Text("COPIAR"),
           ),
         ],
       ),
+    );
+  }
+
+  void copy() async {
+    await Clipboard.setData(ClipboardData(text: widget.obs));
+    if (!mounted) return;
+    Navigator.pop(context);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Copiado para a área de transferência')),
     );
   }
 }

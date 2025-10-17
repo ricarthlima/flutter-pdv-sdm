@@ -67,6 +67,8 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
 
   ScrollController scrollController = ScrollController();
 
+  bool showItemError = false;
+
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -336,6 +338,15 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   SizedBox(height: 16),
+                  if (showItemError)
+                    Text(
+                      "Adicione o item",
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context)
+                          .textTheme
+                          .labelMedium!
+                          .copyWith(color: Colors.red[900]),
+                    ),
                   Divider(),
                   ElevatedButton.icon(
                     onPressed: () {
@@ -359,7 +370,9 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
       "item",
       data.listItems,
     );
-    setState(() {});
+    setState(() {
+      showItemError = false;
+    });
   }
 
   Future<void> onSelectMaterial(Storage data) async {
@@ -442,6 +455,13 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
   }
 
   void onSave({OrderItem? editModel}) async {
+    if (selectedItem == null) {
+      setState(() {
+        showItemError = true;
+      });
+      return;
+    }
+
     OrderItem orderItem = OrderItem(
       id: Uuid().v1(),
       amount: 1,

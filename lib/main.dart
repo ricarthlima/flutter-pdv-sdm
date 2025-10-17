@@ -1,5 +1,3 @@
-//TODO: Fazer função que gera o texto formatado
-
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
@@ -12,6 +10,9 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   MainProvider mainController = MainProvider();
+
+  // final prefs = await SharedPreferences.getInstance();
+  // prefs.clear();
 
   runApp(
     MultiProvider(

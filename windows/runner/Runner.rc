@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.example" "\0"
-            VALUE "FileDescription", "flutter_lilibaby" "\0"
+            VALUE "FileDescription", "PDV - Sonhos da Mamãe" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "flutter_lilibaby" "\0"
+            VALUE "InternalName", "PDV - Sonhos da Mamãe" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2025 com.example. All rights reserved." "\0"
-            VALUE "OriginalFilename", "flutter_lilibaby.exe" "\0"
-            VALUE "ProductName", "flutter_lilibaby" "\0"
+            VALUE "OriginalFilename", "pdv_sdm.exe" "\0"
+            VALUE "ProductName", "PDV - Sonhos da Mamãe" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

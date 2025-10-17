@@ -1,11 +1,11 @@
 {
-    "name": "flutter_lilibaby",
-    "short_name": "flutter_lilibaby",
+    "name": "PDV - Sonhos da Mamãe",
+    "short_name": "PDV - Sonhos da Mamãe",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Ponto de Venda para Sonhos da Mamãe",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
