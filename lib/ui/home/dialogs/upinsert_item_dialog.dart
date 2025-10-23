@@ -280,23 +280,28 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                             "Detalhes do bordado",
                             style: Theme.of(context).textTheme.titleSmall,
                           ),
-                          TextFormField(
-                            controller: nameEmbroideredController,
-                            style: Theme.of(context).textTheme.titleLarge,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                              prefixIcon: Icon(Icons.abc),
-                              label: Text("NOME no bordado"),
-                            ),
-                          ),
-                          TextFormField(
-                            controller: initialsEmbroideredController,
-                            style: Theme.of(context).textTheme.titleLarge,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                              prefixIcon: Icon(Icons.abc),
-                              label: Text("INICIAIS no bordado"),
-                            ),
+                          Column(
+                            spacing: 16,
+                            children: [
+                              TextFormField(
+                                controller: nameEmbroideredController,
+                                style: Theme.of(context).textTheme.titleMedium,
+                                decoration: InputDecoration(
+                                  border: OutlineInputBorder(),
+                                  prefixIcon: Icon(Icons.abc),
+                                  label: Text("NOME no bordado"),
+                                ),
+                              ),
+                              TextFormField(
+                                controller: initialsEmbroideredController,
+                                style: Theme.of(context).textTheme.titleMedium,
+                                decoration: InputDecoration(
+                                  border: OutlineInputBorder(),
+                                  prefixIcon: Icon(Icons.abc),
+                                  label: Text("INICIAIS no bordado"),
+                                ),
+                              ),
+                            ],
                           ),
                           CheckboxListTile(
                             value: isSuperimposed,
@@ -422,88 +427,97 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
 
   Future<void> onSelectItem(Storage data) async {
     selectedItem = await showProductDetailDialog(
-      context,
-      "item",
-      data.listItems,
-    );
+          context,
+          "item",
+          data.listItems,
+        ) ??
+        selectedItem;
     setState(() {});
   }
 
   Future<void> onSelectMaterial(Storage data) async {
     selectedMaterial = await showProductDetailDialog(
-      context,
-      "material",
-      data.listMaterials,
-    );
+          context,
+          "material",
+          data.listMaterials,
+        ) ??
+        selectedMaterial;
     setState(() {});
   }
 
   Future<void> onSelectMaterialColor(Storage data) async {
     selectedMaterialColor = await showProductDetailDialog(
-      context,
-      "cor do material",
-      data.listMaterialColors,
-    );
+          context,
+          "cor do material",
+          data.listMaterialColors,
+        ) ??
+        selectedMaterialColor;
 
     setState(() {});
   }
 
   Future<void> onSelectTexture(Storage data) async {
     selectedTexture = await showProductDetailDialog(
-      context,
-      "textura",
-      data.listTextures,
-    );
+          context,
+          "textura",
+          data.listTextures,
+        ) ??
+        selectedTexture;
 
     setState(() {});
   }
 
   Future<void> onSelectPocket(Storage data) async {
     selectedPocket = await showProductDetailDialog(
-      context,
-      "bolso",
-      data.listPockets,
-    );
+          context,
+          "bolso",
+          data.listPockets,
+        ) ??
+        selectedPocket;
 
     setState(() {});
   }
 
   Future<void> onSelectDetail(Storage data) async {
     selectedDetail = await showProductDetailDialog(
-      context,
-      "detalhe",
-      data.listDetails,
-    );
+          context,
+          "detalhe",
+          data.listDetails,
+        ) ??
+        selectedDetail;
 
     setState(() {});
   }
 
   Future<void> onSelectBand(Storage data) async {
     selectedBand = await showProductDetailDialog(
-      context,
-      "faixa",
-      data.listBands,
-    );
+          context,
+          "faixa",
+          data.listBands,
+        ) ??
+        selectedBand;
 
     setState(() {});
   }
 
   Future<void> onSelectBandColor(Storage data) async {
     selectedBandColor = await showProductDetailDialog(
-      context,
-      "cor da faixa",
-      data.listBandColors,
-    );
+          context,
+          "cor da faixa",
+          data.listBandColors,
+        ) ??
+        selectedBandColor;
 
     setState(() {});
   }
 
   Future<void> onSelectAccessory(Storage data) async {
     selectedAccessory = await showProductDetailDialog(
-      context,
-      "acessório",
-      data.listAccessories,
-    );
+          context,
+          "acessório",
+          data.listAccessories,
+        ) ??
+        selectedAccessory;
 
     setState(() {});
   }

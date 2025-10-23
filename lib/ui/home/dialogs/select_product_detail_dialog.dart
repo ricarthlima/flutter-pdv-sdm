@@ -10,7 +10,6 @@ Future<ProductDetail?> showProductDetailDialog(
 ) {
   return showDialog<ProductDetail>(
     context: context,
-    barrierDismissible: false,
     builder: (context) {
       return Dialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),

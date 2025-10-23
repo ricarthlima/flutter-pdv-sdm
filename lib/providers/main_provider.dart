@@ -346,9 +346,7 @@ class MainProvider extends ChangeNotifier {
 
       String itemText = "";
 
-      if (item != null) {
-        itemText += item.name;
-      }
+      itemText += item!.name;
 
       if (orderItem.nameEmbroidered.isNotEmpty) {
         itemText += "".padRight(20);
@@ -356,20 +354,42 @@ class MainProvider extends ChangeNotifier {
           itemText += "${orderItem.initialsEmbroidered}/";
         }
         itemText += orderItem.nameEmbroidered;
+        if (orderItem.isSuperimposed) {
+          itemText += " (SOBREPOSTO)";
+        } else {
+          itemText += " (";
+          itemText += switch (orderItem.frameType) {
+            FrameType.noFrame => "SEM MOLDURA",
+            FrameType.standard => "MOLDURA PADRÃO",
+            FrameType.foliage => "BRASÃO DE FOLHAGENS",
+          };
+          itemText += ")";
+        }
       }
 
-      itemText += "\n\n";
+      itemText += "\n";
 
       itemText += "${material?.name ?? ""} ";
       itemText += "${materialColor?.name ?? ""} ";
 
-      itemText += "${texture?.name ?? ""} ";
-      itemText += "${pocket?.name ?? ""} ";
-      itemText += "${detail?.name ?? ""} ";
+      if (texture != null) {
+        itemText += "C/ ${texture.name} ";
+      } else {
+        itemText += "S/ TEXTURA ";
+      }
+
+      if (pocket != null) {
+        itemText += "C/ ${pocket.name} ";
+        itemText += " ${detail?.name ?? ""} ";
+      } else {
+        itemText += "S/ BOLSO ";
+      }
 
       if (band != null) {
         itemText += "C/ ${band.name} ";
         itemText += "${bandColor?.name ?? ""} ";
+      } else {
+        itemText += "S/ FAIXA ";
       }
 
       if (accessory != null) {
@@ -377,13 +397,14 @@ class MainProvider extends ChangeNotifier {
       }
 
       if (orderItem.obs != "") {
-        itemText += "\n\n${orderItem.obs}";
+        itemText += "\nOBSERVAÇÕES:";
+        itemText += "\n${orderItem.obs}";
       }
 
-      result += "\n\n\n\n$itemText";
+      result += "\n\n$itemText";
     }
 
-    result += "\n\n\n\nOBSERVAÇÕES:\n\n";
+    result += "\n\nOBSERVAÇÕES:\n";
     result += order.obs;
 
     return result.trim().toUpperCase();
