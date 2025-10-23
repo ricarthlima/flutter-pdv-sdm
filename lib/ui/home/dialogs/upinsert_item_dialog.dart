@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_lilibaby/models/enums/frame_type.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
@@ -59,15 +60,15 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
   TextEditingController bandColorObsController = TextEditingController();
   TextEditingController accessoryObsController = TextEditingController();
 
+  TextEditingController initialsEmbroideredController = TextEditingController();
   TextEditingController nameEmbroideredController = TextEditingController();
   TextEditingController obsController = TextEditingController();
 
+  bool isSuperimposed = false;
   bool isCursiveLetter = false;
-  bool isInitialFramed = false;
+  FrameType frameType = FrameType.noFrame;
 
   ScrollController scrollController = ScrollController();
-
-  bool showItemError = false;
 
   @override
   void initState() {
@@ -131,11 +132,13 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
         );
         accessoryObsController.text = edit.accessory.obs;
 
+        initialsEmbroideredController.text = edit.initialsEmbroidered;
         nameEmbroideredController.text = edit.nameEmbroidered;
         obsController.text = edit.obs;
 
+        isSuperimposed = edit.isSuperimposed;
         isCursiveLetter = edit.isCursiveLetter;
-        isInitialFramed = edit.isInitialFramed;
+        frameType = edit.frameType;
 
         setState(() {});
       }
@@ -170,7 +173,7 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                       controller: scrollController,
                       padding: EdgeInsets.only(right: 16),
                       child: Column(
-                        spacing: 16,
+                        spacing: 8,
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           if (widget.editModel != null)
@@ -192,10 +195,15 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                               ),
                               textAlign: TextAlign.start,
                             ),
+                          Text(
+                            "Detalhes do item",
+                            style: Theme.of(context).textTheme.titleSmall,
+                          ),
                           ProductDetailSelectItem(
                             title: "Item",
                             value: selectedItem,
                             obsController: itemObsController,
+                            isMandatory: true,
                             onSearchPressed: () {
                               onSelectItem(data);
                             },
@@ -204,6 +212,7 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                             title: "Material",
                             value: selectedMaterial,
                             obsController: materialObsController,
+                            isMandatory: true,
                             onSearchPressed: () {
                               onSelectMaterial(data);
                             },
@@ -212,6 +221,7 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                             title: "Cor do material",
                             value: selectedMaterialColor,
                             obsController: materialColorObsController,
+                            isMandatory: true,
                             onSearchPressed: () {
                               onSelectMaterialColor(data);
                             },
@@ -260,65 +270,103 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                             title: "Acessório",
                             value: selectedAccessory,
                             obsController: accessoryObsController,
+                            isMandatory: true,
                             onSearchPressed: () {
                               onSelectAccessory(data);
                             },
+                          ),
+                          Divider(),
+                          Text(
+                            "Detalhes do bordado",
+                            style: Theme.of(context).textTheme.titleSmall,
                           ),
                           TextFormField(
                             controller: nameEmbroideredController,
                             style: Theme.of(context).textTheme.titleLarge,
                             decoration: InputDecoration(
                               border: OutlineInputBorder(),
-                              label: Text("Nome no bordado"),
+                              prefixIcon: Icon(Icons.abc),
+                              label: Text("NOME no bordado"),
                             ),
                           ),
-                          RadioGroup(
-                            groupValue: isCursiveLetter,
-                            onChanged: (value) {
-                              setState(() {
-                                isCursiveLetter = value ?? false;
-                              });
-                            },
-                            child: Row(
-                              children: [
-                                Flexible(
-                                  child: RadioListTile(
-                                    value: false,
-                                    title: Text("Letra de FORMA"),
-                                  ),
-                                ),
-                                Flexible(
-                                  child: RadioListTile(
-                                    value: true,
-                                    title: Text("Letra CURSIVA"),
-                                  ),
-                                ),
-                              ],
+                          TextFormField(
+                            controller: initialsEmbroideredController,
+                            style: Theme.of(context).textTheme.titleLarge,
+                            decoration: InputDecoration(
+                              border: OutlineInputBorder(),
+                              prefixIcon: Icon(Icons.abc),
+                              label: Text("INICIAIS no bordado"),
                             ),
                           ),
-                          RadioGroup<bool>(
-                            groupValue: isInitialFramed,
+                          CheckboxListTile(
+                            value: isSuperimposed,
+                            title: Text("SOBREPOSTO"),
                             onChanged: (value) {
                               setState(() {
-                                isInitialFramed = value ?? false;
+                                isSuperimposed = !isSuperimposed;
                               });
                             },
-                            child: Row(
-                              children: [
-                                Flexible(
-                                  child: RadioListTile(
-                                    value: false,
-                                    title: Text("Inicial SEM moldura"),
+                          ),
+                          if (!isSuperimposed)
+                            RadioGroup(
+                              groupValue: isCursiveLetter,
+                              onChanged: (value) {
+                                setState(() {
+                                  isCursiveLetter = value ?? false;
+                                });
+                              },
+                              child: Row(
+                                children: [
+                                  Flexible(
+                                    child: RadioListTile(
+                                      value: false,
+                                      title: Text("Letra de FORMA"),
+                                    ),
                                   ),
-                                ),
-                                Flexible(
-                                  child: RadioListTile(
-                                    value: true,
-                                    title: Text("Inicial COM moldura"),
+                                  Flexible(
+                                    child: RadioListTile(
+                                      value: true,
+                                      title: Text("Letra CURSIVA"),
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
+                          if (!isSuperimposed)
+                            RadioGroup<FrameType>(
+                              groupValue: frameType,
+                              onChanged: (value) {
+                                setState(() {
+                                  frameType = value ?? FrameType.noFrame;
+                                });
+                              },
+                              child: Row(
+                                children: [
+                                  Flexible(
+                                    child: RadioListTile(
+                                      value: FrameType.noFrame,
+                                      title: Text("SEM MOLDURA"),
+                                    ),
+                                  ),
+                                  Flexible(
+                                    child: RadioListTile(
+                                      value: FrameType.standard,
+                                      title: Text("MOLDURA PADRÃO"),
+                                    ),
+                                  ),
+                                  Flexible(
+                                    child: RadioListTile(
+                                      value: FrameType.foliage,
+                                      title: Text("BRASÃO DE FOLHAGENS"),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          Divider(),
+                          Text(
+                            "Outros",
+                            style: Theme.of(context).textTheme.titleSmall,
                           ),
                           TextFormField(
                             controller: obsController,
@@ -338,20 +386,24 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   SizedBox(height: 16),
-                  if (showItemError)
-                    Text(
-                      "Adicione o item",
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context)
-                          .textTheme
-                          .labelMedium!
-                          .copyWith(color: Colors.red[900]),
-                    ),
+                  Text(
+                    "Adicione OBRIGATORIAMENTE o item, seu material, a cor do material e o acessório.",
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context)
+                        .textTheme
+                        .labelMedium!
+                        .copyWith(color: Colors.red[900]),
+                  ),
                   Divider(),
                   ElevatedButton.icon(
-                    onPressed: () {
-                      onSave();
-                    },
+                    onPressed: (selectedItem == null ||
+                            selectedMaterial == null ||
+                            selectedMaterialColor == null ||
+                            selectedAccessory == null)
+                        ? null
+                        : () {
+                            onSave();
+                          },
                     icon: Icon(Icons.save),
                     label: Text("Salvar"),
                   ),
@@ -370,9 +422,7 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
       "item",
       data.listItems,
     );
-    setState(() {
-      showItemError = false;
-    });
+    setState(() {});
   }
 
   Future<void> onSelectMaterial(Storage data) async {
@@ -455,13 +505,6 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
   }
 
   void onSave({OrderItem? editModel}) async {
-    if (selectedItem == null) {
-      setState(() {
-        showItemError = true;
-      });
-      return;
-    }
-
     OrderItem orderItem = OrderItem(
       id: Uuid().v1(),
       amount: 1,
@@ -495,9 +538,11 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
         id: selectedAccessory?.id,
         obs: accessoryObsController.text,
       ),
+      initialsEmbroidered: initialsEmbroideredController.text,
       nameEmbroidered: nameEmbroideredController.text,
+      isSuperimposed: isSuperimposed,
       isCursiveLetter: isCursiveLetter,
-      isInitialFramed: isInitialFramed,
+      frameType: frameType,
       obs: obsController.text,
     );
 

@@ -194,12 +194,15 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                             style: Theme.of(context).textTheme.titleSmall,
                           ),
                           Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Flexible(
                                 child: TextFormField(
                                   controller: _clientController,
                                   decoration: InputDecoration(
                                     label: Text("Insira o nome"),
+                                    helper: Text(
+                                        "Insira um nome OU cadastre clicando no '+'."),
                                   ),
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
@@ -603,18 +606,20 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
 
     if (_formKey.currentState!.validate() && addressValidate) {
       personClient ??= PersonClient(
-          cpf: "",
-          name: _clientController.text,
-          phone: [],
-          email: "",
-          address: Address(
-              address: "",
-              number: "",
-              complement: "",
-              neighbor: "",
-              city: "",
-              state: "",
-              cep: ""));
+        cpf: "",
+        name: _clientController.text,
+        phone: [""],
+        email: "",
+        address: Address(
+          address: "",
+          number: "",
+          complement: "",
+          neighbor: "",
+          city: "",
+          state: "",
+          cep: "",
+        ),
+      );
 
       mainProvider.saveOrder(
         orderModel.copyWith(

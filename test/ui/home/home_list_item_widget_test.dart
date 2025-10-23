@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_lilibaby/data/storage_data.dart';
 import 'package:flutter_lilibaby/models/address.dart';
 import 'package:flutter_lilibaby/models/enums/deliver_type.dart';
+import 'package:flutter_lilibaby/models/enums/frame_type.dart';
 import 'package:flutter_lilibaby/models/order.dart';
 import 'package:flutter_lilibaby/models/order_detail.dart';
 import 'package:flutter_lilibaby/models/order_item.dart';
@@ -54,7 +55,8 @@ OrderModel buildOrderWithItem({required String name}) {
         bandColor: OrderDetail(id: null, obs: ''),
         accessory: OrderDetail(id: null, obs: ''),
         isCursiveLetter: false,
-        isInitialFramed: false,
+        frameType: FrameType.noFrame,
+        initialsEmbroidered: '',
         nameEmbroidered: '',
         obs: '',
       )

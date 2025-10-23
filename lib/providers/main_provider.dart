@@ -290,10 +290,10 @@ class MainProvider extends ChangeNotifier {
 
       if (orderItem.nameEmbroidered.isNotEmpty) {
         itemText += "".padRight(20);
-        if (orderItem.isInitialFramed) {
-          itemText += "${orderItem.nameEmbroidered[0]}/";
+        if (orderItem.initialsEmbroidered != "") {
+          itemText += "${orderItem.initialsEmbroidered}/";
         }
-        itemText += "${orderItem.nameEmbroidered} (SOBREPOSTO)";
+        itemText += orderItem.nameEmbroidered;
       }
 
       itemText += "\n";

@@ -118,7 +118,7 @@ Future<Uint8List> _buildOrderPdf(
         ? null
         : (() {
             final extras = <String>[];
-            if (it.isInitialFramed) extras.add('SOBREPOSTO');
+            // if (it.isInitialFramed) extras.add('SOBREPOSTO');
             if (it.isCursiveLetter) extras.add('CURSIVA');
             final suf = extras.isEmpty ? '' : ' (${extras.join(', ')})';
             final initials = it.nameEmbroidered.trim()[0].toUpperCase();
@@ -254,13 +254,13 @@ Future<Uint8List> _buildOrderPdf(
                           check(order.listItems.any((e) => e.isCursiveLetter),
                               'Letra Cursiva'),
                         ]),
-                        pw.Row(children: [
-                          check(order.listItems.any((e) => e.isInitialFramed),
-                              'Com moldura'),
-                          pw.SizedBox(width: 14),
-                          check(!order.listItems.any((e) => e.isInitialFramed),
-                              'Sem moldura'),
-                        ]),
+                        // pw.Row(children: [
+                        //   check(order.listItems.any((e) => e.isInitialFramed),
+                        //       'Com moldura'),
+                        //   pw.SizedBox(width: 14),
+                        //   check(!order.listItems.any((e) => e.isInitialFramed),
+                        //       'Sem moldura'),
+                        // ]),
                       ],
                     ),
                   ]),

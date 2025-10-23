@@ -50,17 +50,16 @@ class __ProductDetailDialogState extends State<_ProductDetailDialog> {
           Divider(),
           Flexible(
             child: ListView(
-              children:
-                  <Widget>[
+              children: <Widget>[
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: Icon(Icons.select_all, color: Colors.red),
                       title: Text(
-                        "(NENHUM/OUTRO)",
+                        "(NENHUM)",
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: Colors.red,
-                          fontWeight: FontWeight.bold,
-                        ),
+                              color: Colors.red,
+                              fontWeight: FontWeight.bold,
+                            ),
                       ),
                       onTap: () {
                         Navigator.pop(context);

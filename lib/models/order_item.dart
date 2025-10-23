@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:flutter_lilibaby/models/enums/frame_type.dart';
+
 import 'order_detail.dart';
 
 class OrderItem {
@@ -17,9 +19,13 @@ class OrderItem {
   OrderDetail bandColor;
   OrderDetail accessory;
 
+  bool isSuperimposed;
   bool isCursiveLetter;
-  bool isInitialFramed;
+  FrameType frameType;
+
+  String initialsEmbroidered;
   String nameEmbroidered;
+
   String obs;
 
   OrderItem({
@@ -34,8 +40,10 @@ class OrderItem {
     required this.band,
     required this.bandColor,
     required this.accessory,
+    required this.isSuperimposed,
     required this.isCursiveLetter,
-    required this.isInitialFramed,
+    required this.frameType,
+    required this.initialsEmbroidered,
     required this.nameEmbroidered,
     required this.obs,
   });
@@ -52,8 +60,10 @@ class OrderItem {
     OrderDetail? band,
     OrderDetail? bandColor,
     OrderDetail? accessory,
+    bool? isSuperimposed,
     bool? isCursiveLetter,
-    bool? isInitialFramed,
+    FrameType? frameType,
+    String? initialsEmbroidered,
     String? nameEmbroidered,
     String? obs,
   }) {
@@ -69,8 +79,10 @@ class OrderItem {
       band: band ?? this.band,
       bandColor: bandColor ?? this.bandColor,
       accessory: accessory ?? this.accessory,
+      isSuperimposed: isSuperimposed ?? this.isSuperimposed,
       isCursiveLetter: isCursiveLetter ?? this.isCursiveLetter,
-      isInitialFramed: isInitialFramed ?? this.isInitialFramed,
+      frameType: frameType ?? this.frameType,
+      initialsEmbroidered: initialsEmbroidered ?? this.initialsEmbroidered,
       nameEmbroidered: nameEmbroidered ?? this.nameEmbroidered,
       obs: obs ?? this.obs,
     );
@@ -90,7 +102,8 @@ class OrderItem {
       'bandColor': bandColor.toMap(),
       'accessory': accessory.toMap(),
       'isCursiveLetter': isCursiveLetter,
-      'isInitialFramed': isInitialFramed,
+      'frameType': frameType.name,
+      'initialsEmbroidered': initialsEmbroidered,
       'nameEmbroidered': nameEmbroidered,
       'obs': obs,
     };
@@ -110,7 +123,11 @@ class OrderItem {
       bandColor: OrderDetail.fromMap(map['bandColor']),
       accessory: OrderDetail.fromMap(map['accessory']),
       isCursiveLetter: map['isCursiveLetter'] ?? false,
-      isInitialFramed: map['isInitialFramed'] ?? false,
+      frameType: map['frameType'] != null
+          ? FrameType.values.firstWhere((e) => e.name == map['frameType'])
+          : FrameType.noFrame,
+      isSuperimposed: map['isSuperimposed'] ?? false,
+      initialsEmbroidered: map['initialsEmbroidered'] ?? '',
       nameEmbroidered: map['nameEmbroidered'] ?? '',
       obs: map['obs'] ?? '',
     );
@@ -123,7 +140,7 @@ class OrderItem {
 
   @override
   String toString() {
-    return 'OrderItem(id: $id, amount: $amount, item: $item, material: $material, materialColor: $materialColor, texture: $texture, pocket: $pocket, detail: $detail, band: $band, bandColor: $bandColor, accessory: $accessory, isCursiveLetter: $isCursiveLetter, isInitialFramed: $isInitialFramed, nameEmbroidered: $nameEmbroidered, obs: $obs)';
+    return 'OrderItem(id: $id, amount: $amount, item: $item, material: $material, materialColor: $materialColor, texture: $texture, pocket: $pocket, detail: $detail, band: $band, bandColor: $bandColor, accessory: $accessory, isCursiveLetter: $isCursiveLetter, frameType: $frameType, nameEmbroidered: $nameEmbroidered, obs: $obs)';
   }
 
   @override
@@ -143,7 +160,7 @@ class OrderItem {
         other.bandColor == bandColor &&
         other.accessory == accessory &&
         other.isCursiveLetter == isCursiveLetter &&
-        other.isInitialFramed == isInitialFramed &&
+        other.frameType == frameType &&
         other.nameEmbroidered == nameEmbroidered &&
         other.obs == obs;
   }
@@ -162,7 +179,7 @@ class OrderItem {
         bandColor.hashCode ^
         accessory.hashCode ^
         isCursiveLetter.hashCode ^
-        isInitialFramed.hashCode ^
+        frameType.hashCode ^
         nameEmbroidered.hashCode ^
         obs.hashCode;
   }
