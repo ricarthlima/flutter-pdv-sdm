@@ -198,10 +198,8 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                               Flexible(
                                 child: TextFormField(
                                   controller: _clientController,
-                                  readOnly: true,
                                   decoration: InputDecoration(
-                                    label: Text("Cliente"),
-                                    hint: Text("Clique na lupa para pesquisar"),
+                                    label: Text("Insira o nome"),
                                   ),
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
@@ -226,7 +224,8 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                                   }
                                 },
                                 iconSize: 50,
-                                icon: Icon(Icons.search),
+                                tooltip: "Cadastrar",
+                                icon: Icon(Icons.add),
                               ),
                             ],
                           ),
@@ -603,14 +602,26 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
     }
 
     if (_formKey.currentState!.validate() && addressValidate) {
-      if (personClient != null) {
-        mainProvider.saveOrder(
-          orderModel.copyWith(
-            personClient: personClient,
-            updatedAt: DateTime.now(),
-          ),
-        );
-      }
+      personClient ??= PersonClient(
+          cpf: "",
+          name: _clientController.text,
+          phone: [],
+          email: "",
+          address: Address(
+              address: "",
+              number: "",
+              complement: "",
+              neighbor: "",
+              city: "",
+              state: "",
+              cep: ""));
+
+      mainProvider.saveOrder(
+        orderModel.copyWith(
+          personClient: personClient,
+          updatedAt: DateTime.now(),
+        ),
+      );
 
       Navigator.pop(context);
     }
