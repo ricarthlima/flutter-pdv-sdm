@@ -7,6 +7,8 @@ class ProductDetail {
   String obs;
   String? nameInner;
 
+  String get nameInnerOrName => nameInner ?? name;
+
   ProductDetail({
     required this.id,
     required this.code,

@@ -58,6 +58,7 @@ OrderModel buildOrderWithItem({required String name}) {
         frameType: FrameType.noFrame,
         initialsEmbroidered: '',
         nameEmbroidered: '',
+        isSuperimposed: false,
         obs: '',
       )
     ],

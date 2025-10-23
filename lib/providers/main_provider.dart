@@ -380,9 +380,14 @@ class MainProvider extends ChangeNotifier {
 
       if (pocket != null) {
         itemText += "C/ ${pocket.name} ";
-        itemText += " ${detail?.name ?? ""} ";
       } else {
         itemText += "S/ BOLSO ";
+      }
+
+      if (detail != null) {
+        itemText += "C/ DET. ${detail.name} ";
+      } else {
+        itemText += "S/ DET. ";
       }
 
       if (band != null) {
