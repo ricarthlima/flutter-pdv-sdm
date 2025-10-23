@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter_lilibaby/models/enums/frame_type.dart';
 
 import '../_core/helpers/detail_types.dart';
 import '../_core/helpers/export_import_json_file.dart';
@@ -80,6 +81,67 @@ class MainProvider extends ChangeNotifier {
           (e) => e.id == detail.id,
         );
     }
+  }
+
+  String orderItemToMarkdown(OrderItem item) {
+    String result = "";
+    result +=
+        "**Item:** ${getProductDetail(detail: item.item, type: DetailTypes.item)!.name}\n\n";
+
+    result +=
+        "**Material:** ${getProductDetail(detail: item.material, type: DetailTypes.material)!.name}\n\n";
+
+    result +=
+        "**Cor do material:** ${getProductDetail(detail: item.materialColor, type: DetailTypes.materialColor)!.name}\n\n";
+
+    if (item.texture.id != null) {
+      result +=
+          "**Textura:** ${getProductDetail(detail: item.texture, type: DetailTypes.texture)!.name}\n\n";
+    }
+    if (item.pocket.id != null) {
+      result +=
+          "**Bolso:** ${getProductDetail(detail: item.pocket, type: DetailTypes.pocket)!.name}\n\n";
+    }
+    if (item.detail.id != null) {
+      result +=
+          "**Detalhe:** ${getProductDetail(detail: item.detail, type: DetailTypes.detail)!.name}\n\n";
+    }
+    if (item.band.id != null) {
+      result +=
+          "**Faixa:** ${getProductDetail(detail: item.band, type: DetailTypes.band)!.name}\n\n";
+    }
+    if (item.bandColor.id != null) {
+      result +=
+          "**Cor da Faixa:** ${getProductDetail(detail: item.bandColor, type: DetailTypes.bandColor)!.name}\n\n";
+    }
+
+    result +=
+        "**Acessórios:** ${getProductDetail(detail: item.accessory, type: DetailTypes.accessory)!.name}\n\n";
+
+    result += "**Nome no bordado**: ${item.nameEmbroidered}\n\n";
+    result += "**Iniciais no bordado**: ${item.initialsEmbroidered}\n\n";
+
+    if (item.isSuperimposed) {
+      result += "**É SOBREPOSTO**\n\n";
+    } else {
+      if (item.isCursiveLetter) {
+        result += "**Letra CURSIVA**\n\n";
+      } else {
+        result += "**Letra de FORMA**\n\n";
+      }
+      switch (item.frameType) {
+        case FrameType.noFrame:
+          result += "**SEM MOLDURA**\n\n";
+        case FrameType.standard:
+          result += "**MOLDURA PADRÃO**\n\n";
+        case FrameType.foliage:
+          result += "**BRASÃO DE FOLHAGENS**\n\n";
+      }
+    }
+
+    result += "**OBSERVAÇÕES**: ${item.obs}\n\n";
+
+    return result;
   }
 
   PersonClient? getClientByCPF(String cpf) {
@@ -296,7 +358,7 @@ class MainProvider extends ChangeNotifier {
         itemText += orderItem.nameEmbroidered;
       }
 
-      itemText += "\n";
+      itemText += "\n\n";
 
       itemText += "${material?.name ?? ""} ";
       itemText += "${materialColor?.name ?? ""} ";
@@ -315,13 +377,13 @@ class MainProvider extends ChangeNotifier {
       }
 
       if (orderItem.obs != "") {
-        itemText += "\n${orderItem.obs}";
+        itemText += "\n\n${orderItem.obs}";
       }
 
-      result += "\n\n$itemText";
+      result += "\n\n\n\n$itemText";
     }
 
-    result += "\n\nOBSERVAÇÕES:\n";
+    result += "\n\n\n\nOBSERVAÇÕES:\n\n";
     result += order.obs;
 
     return result.trim().toUpperCase();

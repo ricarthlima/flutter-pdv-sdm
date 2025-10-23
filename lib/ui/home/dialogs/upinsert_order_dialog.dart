@@ -1,13 +1,11 @@
 import 'dart:math';
 
-import 'package:brasil_fields/brasil_fields.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../../_core/helpers/calculate_total.dart';
-import '../../../_core/helpers/detail_types.dart';
 import '../../../models/address.dart';
 import '../../../models/enums/deliver_type.dart';
 import '../../../models/order.dart';
@@ -20,7 +18,6 @@ import '../../_core/dialogs/pick_datetime_dialog.dart';
 import '../../_core/dimensions.dart';
 import '../../_core/widgets/named_widget.dart';
 import '../widgets/address_form_fields.dart';
-import '../widgets/payment_item_widget.dart';
 import 'search_add_person_dialog.dart';
 import 'upinsert_item_dialog.dart';
 
@@ -48,6 +45,8 @@ class _AddOrderDialog extends StatefulWidget {
 }
 
 class __AddOrderDialogState extends State<_AddOrderDialog> {
+  bool isShowingMoreDetails = false;
+
   PersonClient? personClient;
 
   OrderModel orderModel = OrderModel(
@@ -108,6 +107,7 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (widget.editModel != null) {
+        isShowingMoreDetails = true;
         orderModel = widget.editModel!.copyWith();
         personClient = widget.editModel!.personClient;
 
@@ -189,6 +189,18 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                               ),
                               textAlign: TextAlign.start,
                             ),
+                          CheckboxListTile(
+                            value: orderModel.isUrgent,
+                            title: Text(
+                              "URGENTE",
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            onChanged: (value) {
+                              setState(() {
+                                orderModel.isUrgent = !orderModel.isUrgent;
+                              });
+                            },
+                          ),
                           Text(
                             "Cliente",
                             style: Theme.of(context).textTheme.titleSmall,
@@ -232,7 +244,6 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                               ),
                             ],
                           ),
-                          Divider(),
                           Text(
                             "Itens",
                             style: Theme.of(context).textTheme.titleSmall,
@@ -242,62 +253,67 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                               orderModel.listItems.length,
                               (index) {
                                 OrderItem item = orderModel.listItems[index];
-                                return ListTile(
-                                  title: Row(
-                                    spacing: 8,
-                                    children: [
-                                      DropdownMenu<int>(
-                                        controller: TextEditingController(
-                                          text: item.amount.toString(),
+                                return Container(
+                                  padding: EdgeInsets.all(4),
+                                  color: (index % 2 == 0)
+                                      ? AppColors.main.withAlpha(15)
+                                      : null,
+                                  child: ListTile(
+                                    title: Row(
+                                      spacing: 8,
+                                      children: [
+                                        DropdownMenu<int>(
+                                          controller: TextEditingController(
+                                            text: item.amount.toString(),
+                                          ),
+                                          dropdownMenuEntries: [
+                                            for (int i = 1; i < 20; i++)
+                                              DropdownMenuEntry(
+                                                value: i,
+                                                label: "$i",
+                                              ),
+                                          ],
+                                          onSelected: (value) {
+                                            editAmountItem(item, value);
+                                          },
                                         ),
-                                        dropdownMenuEntries: [
-                                          for (int i = 1; i < 20; i++)
-                                            DropdownMenuEntry(
-                                              value: i,
-                                              label: "$i",
+                                        Text(" x "),
+                                        Flexible(
+                                            child: MarkdownBody(
+                                          data: mainProvider
+                                              .orderItemToMarkdown(item),
+                                          styleSheet: MarkdownStyleSheet(
+                                            p: TextStyle(
+                                              fontSize: 14,
+                                              height: 1,
                                             ),
-                                        ],
-                                        onSelected: (value) {
-                                          editAmountItem(item, value);
-                                        },
-                                      ),
-                                      Text(" x "),
-                                      Flexible(
-                                        child: Text(
-                                          (item.item.id != null)
-                                              ? mainProvider
-                                                  .getProductDetail(
-                                                    detail: item.item,
-                                                    type: DetailTypes.item,
-                                                  )!
-                                                  .name
-                                              : "Sem item",
+                                          ),
+                                        )),
+                                      ],
+                                    ),
+                                    trailing: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        IconButton(
+                                          onPressed: () {
+                                            editItem(item);
+                                          },
+                                          icon: Icon(
+                                            Icons.edit,
+                                            color: Colors.deepOrange,
+                                          ),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                  trailing: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      IconButton(
-                                        onPressed: () {
-                                          editItem(item);
-                                        },
-                                        icon: Icon(
-                                          Icons.edit,
-                                          color: Colors.deepOrange,
+                                        IconButton(
+                                          onPressed: () {
+                                            deleteItem(item);
+                                          },
+                                          icon: Icon(
+                                            Icons.delete,
+                                            color: Colors.red,
+                                          ),
                                         ),
-                                      ),
-                                      IconButton(
-                                        onPressed: () {
-                                          deleteItem(item);
-                                        },
-                                        icon: Icon(
-                                          Icons.delete,
-                                          color: Colors.red,
-                                        ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
                                 );
                               },
@@ -307,267 +323,325 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                             onPressed: () async {
                               addItem();
                             },
-                            label: Text("Adicionar item"),
-                            icon: Icon(Icons.add),
-                          ),
-                          Divider(),
-                          Text(
-                            "Entrega",
-                            style: Theme.of(context).textTheme.titleSmall,
-                          ),
-                          CheckboxListTile(
-                            value: orderModel.isUrgent,
-                            title: Text(
-                              "URGENTE",
-                              style: TextStyle(fontWeight: FontWeight.bold),
+                            label: Text(
+                              "Adicionar item",
+                              style: TextStyle(fontSize: 24),
                             ),
-                            onChanged: (value) {
-                              setState(() {
-                                orderModel.isUrgent = !orderModel.isUrgent;
-                              });
-                            },
-                          ),
-                          NamedWidget(
-                            title: "Data da compra",
-                            child: Row(
-                              children: [
-                                Flexible(
-                                  child: TextFormField(
-                                    readOnly: true,
-                                    controller: TextEditingController(
-                                      text: DateFormat(
-                                        'dd/MM/yyyy (EEEE)',
-                                        'pt_BR',
-                                      ).format(orderModel.orderDate),
-                                    ),
-                                  ),
-                                ),
-                                IconButton(
-                                  onPressed: () async {
-                                    DateTime? result =
-                                        await showDateTimePickDialog(
-                                      context: context,
-                                      pickTime: false,
-                                    );
-                                    if (result != null) {
-                                      setState(() {
-                                        orderModel.orderDate = result;
-                                      });
-                                    }
-                                  },
-                                  iconSize: 50,
-                                  icon: Icon(Icons.calendar_month),
-                                ),
-                              ],
+                            icon: Icon(
+                              Icons.add,
+                              size: 40,
                             ),
-                          ),
-                          NamedWidget(
-                            title: "Data que chega na loja",
-                            child: Row(
-                              children: [
-                                Flexible(
-                                  child: TextFormField(
-                                    readOnly: true,
-                                    controller: TextEditingController(
-                                      text: DateFormat(
-                                        'dd/MM/yyyy (EEEE)',
-                                        'pt_BR',
-                                      ).format(orderModel.arrivalDate),
-                                    ),
-                                  ),
-                                ),
-                                IconButton(
-                                  onPressed: () async {
-                                    DateTime? result =
-                                        await showDateTimePickDialog(
-                                      context: context,
-                                      pickTime: false,
-                                    );
-                                    if (result != null) {
-                                      setState(() {
-                                        orderModel.arrivalDate = result;
-                                      });
-                                    }
-                                  },
-                                  iconSize: 50,
-                                  icon: Icon(Icons.calendar_month),
-                                ),
-                              ],
-                            ),
-                          ),
-                          NamedWidget(
-                            title: "Tipo da entrega",
-                            child: RadioGroup<DeliverType>(
-                              groupValue: orderModel.deliverType,
-                              onChanged: (value) {
-                                setState(() {
-                                  orderModel.deliverType =
-                                      value ?? DeliverType.withdrawal;
-                                });
-                              },
-                              child: Row(
-                                children: [
-                                  Flexible(
-                                    child: RadioListTile(
-                                      value: DeliverType.withdrawal,
-                                      title: Text("Cliente retira na loja"),
-                                    ),
-                                  ),
-                                  Flexible(
-                                    child: RadioListTile(
-                                      value: DeliverType.correios,
-                                      title: Text("Correios"),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          NamedWidget(
-                            title: "Endereço de entrega",
-                            child: Column(
-                              spacing: 16,
-                              children: [
-                                CheckboxListTile(
-                                  value: orderModel.isSameAddress,
-                                  title: Text("Mesmo do cliente"),
-                                  onChanged: (value) {
-                                    setState(() {
-                                      orderModel.isSameAddress =
-                                          !orderModel.isSameAddress;
-                                    });
-                                  },
-                                ),
-                                if (!orderModel.isSameAddress)
-                                  AddressFormFields(
-                                    formKey: _addressFormKey,
-                                    addressController: _addressController,
-                                    cepController: _cepController,
-                                    cityController: _cityController,
-                                    complementController: _complementController,
-                                    neighborController: _neighborController,
-                                    numberController: _numberController,
-                                    stateController: _stateController,
-                                  ),
-                              ],
-                            ),
-                          ),
-                          Divider(),
-                          Text(
-                            "Pagamento",
-                            style: Theme.of(context).textTheme.titleSmall,
-                          ),
-                          PaymentItemWidget(
-                            controller: _cashController,
-                            checkboxValue: orderModel.payment.cash != null,
-                            title: "Dinheiro",
-                            onChangeField: (value) {
-                              setState(() {
-                                orderModel.payment.cash = value;
-                              });
-                            },
-                          ),
-                          PaymentItemWidget(
-                            controller: _pixController,
-                            checkboxValue: orderModel.payment.pix != null,
-                            title: "PIX",
-                            onChangeField: (value) {
-                              setState(() {
-                                orderModel.payment.pix = value;
-                              });
-                            },
-                          ),
-                          PaymentItemWidget(
-                            controller: _debitController,
-                            checkboxValue: orderModel.payment.debit != null,
-                            title: "Débito",
-                            onChangeField: (value) {
-                              setState(() {
-                                orderModel.payment.debit = value;
-                              });
-                            },
-                          ),
-                          PaymentItemWidget(
-                            controller: _creditController,
-                            checkboxValue:
-                                orderModel.payment.creditValue != null,
-                            title: "Crédito",
-                            initialValue:
-                                widget.editModel?.payment.creditPortions,
-                            onPortionField: (value) {
-                              setState(() {
-                                orderModel.payment.creditPortions = value;
-                              });
-                            },
-                            onChangeField: (value) {
-                              setState(() {
-                                orderModel.payment.creditValue = value;
-                              });
-                            },
-                          ),
-                          PaymentItemWidget(
-                            controller: _linkController,
-                            checkboxValue: orderModel.payment.linkValue != null,
-                            title: "Link",
-                            initialValue:
-                                widget.editModel?.payment.linkPortions,
-                            onPortionField: (value) {
-                              setState(() {
-                                orderModel.payment.linkPortions = value;
-                              });
-                            },
-                            onChangeField: (value) {
-                              setState(() {
-                                orderModel.payment.linkValue = value;
-                              });
-                            },
-                          ),
-                          Text(
-                            "Total: ${UtilBrasilFields.obterReal(calculateTotal(orderModel.payment))}",
-                            textAlign: TextAlign.end,
-                            style: Theme.of(context).textTheme.titleSmall,
-                          ),
-                          Divider(),
-                          Text(
-                            "Outros",
-                            style: Theme.of(context).textTheme.titleSmall,
                           ),
                           Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Flexible(
-                                child: CheckboxListTile(
-                                  value: orderModel.isPackage,
-                                  title: Text("ENCOMENDA"),
-                                  onChanged: (value) {
-                                    setState(() {
-                                      orderModel.isPackage =
-                                          !orderModel.isPackage;
-                                    });
-                                  },
-                                ),
+                              Text(
+                                "Mais detalhes",
+                                style: Theme.of(context).textTheme.titleSmall,
                               ),
-                              Flexible(
-                                child: CheckboxListTile(
-                                  value: orderModel.isPayed,
-                                  title: Text("PAGO"),
-                                  onChanged: (value) {
-                                    setState(() {
-                                      orderModel.isPayed = !orderModel.isPayed;
-                                    });
-                                  },
+                              IconButton(
+                                onPressed: () {
+                                  setState(() {
+                                    isShowingMoreDetails =
+                                        !isShowingMoreDetails;
+                                  });
+                                },
+                                iconSize: 50,
+                                icon: Icon(
+                                  !isShowingMoreDetails
+                                      ? Icons.expand_more
+                                      : Icons.expand_less,
                                 ),
-                              ),
+                              )
                             ],
                           ),
-                          TextFormField(
-                            controller: _obsController,
-                            maxLines: 6,
-                            decoration: InputDecoration(
-                              label: Text("Observações"),
-                            ),
-                            onChanged: (value) {
-                              orderModel.obs = value;
-                            },
+                          AnimatedSize(
+                            duration: Duration(milliseconds: 333),
+                            child: (!isShowingMoreDetails)
+                                ? SizedBox()
+                                : Column(
+                                    spacing: 16,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      Text(
+                                        "Entrega",
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleSmall,
+                                      ),
+                                      NamedWidget(
+                                        title: "Data da compra",
+                                        child: Row(
+                                          children: [
+                                            Flexible(
+                                              child: TextFormField(
+                                                readOnly: true,
+                                                controller:
+                                                    TextEditingController(
+                                                  text: DateFormat(
+                                                    'dd/MM/yyyy (EEEE)',
+                                                    'pt_BR',
+                                                  ).format(
+                                                      orderModel.orderDate),
+                                                ),
+                                              ),
+                                            ),
+                                            IconButton(
+                                              onPressed: () async {
+                                                DateTime? result =
+                                                    await showDateTimePickDialog(
+                                                  context: context,
+                                                  pickTime: false,
+                                                );
+                                                if (result != null) {
+                                                  setState(() {
+                                                    orderModel.orderDate =
+                                                        result;
+                                                  });
+                                                }
+                                              },
+                                              iconSize: 50,
+                                              icon: Icon(Icons.calendar_month),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      NamedWidget(
+                                        title: "Data que chega na loja",
+                                        child: Row(
+                                          children: [
+                                            Flexible(
+                                              child: TextFormField(
+                                                readOnly: true,
+                                                controller:
+                                                    TextEditingController(
+                                                  text: DateFormat(
+                                                    'dd/MM/yyyy (EEEE)',
+                                                    'pt_BR',
+                                                  ).format(
+                                                      orderModel.arrivalDate),
+                                                ),
+                                              ),
+                                            ),
+                                            IconButton(
+                                              onPressed: () async {
+                                                DateTime? result =
+                                                    await showDateTimePickDialog(
+                                                  context: context,
+                                                  pickTime: false,
+                                                );
+                                                if (result != null) {
+                                                  setState(() {
+                                                    orderModel.arrivalDate =
+                                                        result;
+                                                  });
+                                                }
+                                              },
+                                              iconSize: 50,
+                                              icon: Icon(Icons.calendar_month),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      NamedWidget(
+                                        title: "Tipo da entrega",
+                                        child: RadioGroup<DeliverType>(
+                                          groupValue: orderModel.deliverType,
+                                          onChanged: (value) {
+                                            setState(() {
+                                              orderModel.deliverType = value ??
+                                                  DeliverType.withdrawal;
+                                            });
+                                          },
+                                          child: Row(
+                                            children: [
+                                              Flexible(
+                                                child: RadioListTile(
+                                                  value: DeliverType.withdrawal,
+                                                  title: Text(
+                                                      "Cliente retira na loja"),
+                                                ),
+                                              ),
+                                              Flexible(
+                                                child: RadioListTile(
+                                                  value: DeliverType.correios,
+                                                  title: Text("Correios"),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                      NamedWidget(
+                                        title: "Endereço de entrega",
+                                        child: Column(
+                                          spacing: 16,
+                                          children: [
+                                            CheckboxListTile(
+                                              value: orderModel.isSameAddress,
+                                              title: Text("Mesmo do cliente"),
+                                              onChanged: (value) {
+                                                setState(() {
+                                                  orderModel.isSameAddress =
+                                                      !orderModel.isSameAddress;
+                                                });
+                                              },
+                                            ),
+                                            if (!orderModel.isSameAddress)
+                                              AddressFormFields(
+                                                formKey: _addressFormKey,
+                                                addressController:
+                                                    _addressController,
+                                                cepController: _cepController,
+                                                cityController: _cityController,
+                                                complementController:
+                                                    _complementController,
+                                                neighborController:
+                                                    _neighborController,
+                                                numberController:
+                                                    _numberController,
+                                                stateController:
+                                                    _stateController,
+                                              ),
+                                          ],
+                                        ),
+                                      ),
+                                      // Text(
+                                      //   "Pagamento",
+                                      //   style: Theme.of(context)
+                                      //       .textTheme
+                                      //       .titleSmall,
+                                      // ),
+                                      // PaymentItemWidget(
+                                      //   controller: _cashController,
+                                      //   checkboxValue:
+                                      //       orderModel.payment.cash != null,
+                                      //   title: "Dinheiro",
+                                      //   onChangeField: (value) {
+                                      //     setState(() {
+                                      //       orderModel.payment.cash = value;
+                                      //     });
+                                      //   },
+                                      // ),
+                                      // PaymentItemWidget(
+                                      //   controller: _pixController,
+                                      //   checkboxValue:
+                                      //       orderModel.payment.pix != null,
+                                      //   title: "PIX",
+                                      //   onChangeField: (value) {
+                                      //     setState(() {
+                                      //       orderModel.payment.pix = value;
+                                      //     });
+                                      //   },
+                                      // ),
+                                      // PaymentItemWidget(
+                                      //   controller: _debitController,
+                                      //   checkboxValue:
+                                      //       orderModel.payment.debit != null,
+                                      //   title: "Débito",
+                                      //   onChangeField: (value) {
+                                      //     setState(() {
+                                      //       orderModel.payment.debit = value;
+                                      //     });
+                                      //   },
+                                      // ),
+                                      // PaymentItemWidget(
+                                      //   controller: _creditController,
+                                      //   checkboxValue:
+                                      //       orderModel.payment.creditValue !=
+                                      //           null,
+                                      //   title: "Crédito",
+                                      //   initialValue: widget
+                                      //       .editModel?.payment.creditPortions,
+                                      //   onPortionField: (value) {
+                                      //     setState(() {
+                                      //       orderModel.payment.creditPortions =
+                                      //           value;
+                                      //     });
+                                      //   },
+                                      //   onChangeField: (value) {
+                                      //     setState(() {
+                                      //       orderModel.payment.creditValue =
+                                      //           value;
+                                      //     });
+                                      //   },
+                                      // ),
+                                      // PaymentItemWidget(
+                                      //   controller: _linkController,
+                                      //   checkboxValue:
+                                      //       orderModel.payment.linkValue !=
+                                      //           null,
+                                      //   title: "Link",
+                                      //   initialValue: widget
+                                      //       .editModel?.payment.linkPortions,
+                                      //   onPortionField: (value) {
+                                      //     setState(() {
+                                      //       orderModel.payment.linkPortions =
+                                      //           value;
+                                      //     });
+                                      //   },
+                                      //   onChangeField: (value) {
+                                      //     setState(() {
+                                      //       orderModel.payment.linkValue =
+                                      //           value;
+                                      //     });
+                                      //   },
+                                      // ),
+                                      // Text(
+                                      //   "Total: ${UtilBrasilFields.obterReal(calculateTotal(orderModel.payment))}",
+                                      //   textAlign: TextAlign.end,
+                                      //   style: Theme.of(context)
+                                      //       .textTheme
+                                      //       .titleSmall,
+                                      // ),
+                                      // Divider(),
+                                      Text(
+                                        "Outros",
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleSmall,
+                                      ),
+                                      Row(
+                                        children: [
+                                          Flexible(
+                                            child: CheckboxListTile(
+                                              value: orderModel.isPackage,
+                                              title: Text("ENCOMENDA"),
+                                              onChanged: (value) {
+                                                setState(() {
+                                                  orderModel.isPackage =
+                                                      !orderModel.isPackage;
+                                                });
+                                              },
+                                            ),
+                                          ),
+                                          Flexible(
+                                            child: CheckboxListTile(
+                                              value: orderModel.isPayed,
+                                              title: Text("PAGO"),
+                                              onChanged: (value) {
+                                                setState(() {
+                                                  orderModel.isPayed =
+                                                      !orderModel.isPayed;
+                                                });
+                                              },
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      TextFormField(
+                                        controller: _obsController,
+                                        maxLines: 6,
+                                        decoration: InputDecoration(
+                                          label: Text("Observações"),
+                                        ),
+                                        onChanged: (value) {
+                                          orderModel.obs = value;
+                                        },
+                                      )
+                                    ],
+                                  ),
                           )
                         ],
                       ),

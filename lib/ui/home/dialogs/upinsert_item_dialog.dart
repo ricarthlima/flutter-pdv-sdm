@@ -386,14 +386,18 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   SizedBox(height: 16),
-                  Text(
-                    "Adicione OBRIGATORIAMENTE o item, seu material, a cor do material e o acessório.",
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context)
-                        .textTheme
-                        .labelMedium!
-                        .copyWith(color: Colors.red[900]),
-                  ),
+                  if (!(selectedItem != null &&
+                      selectedMaterial != null &&
+                      selectedMaterialColor != null &&
+                      selectedAccessory != null))
+                    Text(
+                      "Adicione OBRIGATORIAMENTE o item, seu material, a cor do material e o acessório.",
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context)
+                          .textTheme
+                          .labelMedium!
+                          .copyWith(color: Colors.red[900]),
+                    ),
                   Divider(),
                   ElevatedButton.icon(
                     onPressed: (selectedItem == null ||
