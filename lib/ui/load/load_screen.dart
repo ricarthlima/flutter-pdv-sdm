@@ -21,7 +21,10 @@ class LoadScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             spacing: 32,
             children: [
-              Image.asset('assets/images/logo.webp'),
+              Image.asset(
+                'assets/images/logo-brown.png',
+                height: 128,
+              ),
               SizedBox(
                 height: 26,
                 child: StreamBuilder(

@@ -29,7 +29,10 @@ class HomeDrawer extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: 16,
                   children: [
-                    Image.asset('assets/images/logo.webp'),
+                    Image.asset(
+                      'assets/images/logo-brown.png',
+                      height: 100,
+                    ),
                     Text(
                       "Gerenciamento de dados",
                       style: Theme.of(context).textTheme.titleSmall,
