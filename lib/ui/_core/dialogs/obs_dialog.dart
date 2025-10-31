@@ -45,7 +45,10 @@ class _ObsDialogState extends State<_ObsDialog> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 16,
         children: [
-          SelectableText(obsController.text),
+          SelectableText(
+            obsController.text,
+            style: TextStyle(fontSize: 14),
+          ),
           // TextFormField(
           //   controller: obsController,
           //   maxLines: null,

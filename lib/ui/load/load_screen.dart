@@ -83,7 +83,7 @@ class LoadScreen extends StatelessWidget {
     yield "Carregando histórico";
     await Future.delayed(Duration(seconds: 1));
 
-    await mainController.onInitialize();
+    await mainController.fetchOrdersAndClients();
 
     yield 'Iniciando';
     await Future.delayed(Duration(seconds: 1));

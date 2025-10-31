@@ -49,7 +49,7 @@ class HomeListItemWidget extends StatelessWidget {
           ),
           for (OrderItem item in orderModel.listItems)
             Text(
-              "  - ${mainProvider.getProductDetail(detail: item.item, type: DetailTypes.item)!.name}",
+              "  - ${item.amount} x ${mainProvider.getProductDetail(detail: item.item, type: DetailTypes.item)!.name} ${mainProvider.getProductDetail(detail: item.material, type: DetailTypes.material)!.name} ${mainProvider.getProductDetail(detail: item.materialColor, type: DetailTypes.materialColor)!.name} | ${mainProvider.getProductDetail(detail: item.accessory, type: DetailTypes.accessory)!.name}",
               style: Theme.of(
                 context,
               ).textTheme.bodySmall?.copyWith(color: AppColors.textDark),

@@ -1,649 +1,544 @@
 {
-  "version": 2,
+  "version": 7,
   "data": {
     "listItems": [
       {
-        "id": "04df8464-537c-4959-8973-67dace53cd71",
-        "code": "MO",
-        "name": "Mochila",
+        "id": "b63b0258-af2b-4bfc-a377-cca95e6cbd54",
+        "code": "",
+        "name": "MOCHILA",
         "obs": ""
       },
       {
-        "id": "88d64426-042d-40e1-81dc-5ad481ef4c05",
-        "code": "BM",
-        "name": "Bolsa da Mamãe",
+        "id": "23b29245-5122-4067-ad7d-e389f42b03f4",
+        "code": "",
+        "name": "BOLSA DA MAMÃE",
         "obs": ""
       },
       {
-        "id": "e7b416fe-0ce2-4d02-8070-b9f9927b80b9",
-        "code": "BA",
-        "name": "Bolsa Madri",
+        "id": "9647f94b-bdb4-4384-98df-85ac969f7f39",
+        "code": "",
+        "name": "BOLSA MADRI",
         "obs": ""
       },
       {
-        "id": "27dd15e8-645b-4a12-86a4-80907b6f327d",
-        "code": "BL",
-        "name": "Bolsa Milão",
+        "id": "6e430f1b-d9eb-4586-a2cb-77f213323bb4",
+        "code": "",
+        "name": "BOLSA MILÃO",
         "obs": ""
       },
       {
-        "id": "cc298c3f-f576-4023-bb76-ca8adbdcef87",
-        "code": "ML",
-        "name": "Mala de Rodinha",
+        "id": "a3800ff2-4b4a-4231-9eba-0d060a0f5977",
+        "code": "",
+        "name": "MALA DE RODINHAS",
         "obs": ""
       },
       {
-        "id": "84d27a3f-fad6-40b4-bf7c-4d58a3c1e732",
-        "code": "KM",
-        "name": "Kit com mala de rodinha e bolsa da mamãe",
+        "id": "5ebc6b32-19dd-4916-a226-80a3c4ab940b",
+        "code": "",
+        "name": "KIT C/ MALA DE RODINHAS, MOCHILA VENEZA, BOLSA MADRI E TROCADOR",
         "obs": ""
       },
       {
-        "id": "8fe1e658-4410-46d6-8310-7b2eb5ccb586",
-        "code": "KR",
-        "name": "Kit c. mala de rodinha, bolsa Madri, mochila Veneza e trocador",
+        "id": "c669874a-0004-4b84-b14a-5f84b9ef1e81",
+        "code": "",
+        "name": "KIT C/ MALA DE RODINHAS, BOLSA MILÃO, MOCHILA VENEZA, E TROCADOR",
         "obs": ""
       },
       {
-        "id": "8a5b4dc6-0b8b-40b1-ac5d-089f44adaccb",
-        "code": "KI",
-        "name": "Kit c. mala de rodinha e bolsa Milão",
+        "id": "02d4817b-5b0e-4107-99b4-431af10d4ec6",
+        "code": "",
+        "name": "KIT C/ MALA DE RODINHAS, BOLSA DA MAMÃE, MOCHILA VENEZA E TROCADOR",
         "obs": ""
       },
       {
-        "id": "e35948d9-88ba-40b2-85d4-1b14173c84f9",
-        "code": "KV",
-        "name": "Kit c. mala de rodinha e mochila Veneza",
+        "id": "bf1fe419-1839-4b30-85ae-19dbe78e6d0e",
+        "code": "",
+        "name": "KIT C/ MALA DE RODINHA, 3 PORTA ROUPINHAS, NECESSER, BOLSA MADRI, FRASQUEIRA E TROCADOR",
         "obs": ""
       },
       {
-        "id": "ed0f833d-530e-4fe4-b1f6-2f832180f84b",
-        "code": "KA",
-        "name": "Kit c. mala de rodinha, bolsa Milão e mochila Veneza com trocador",
+        "id": "940b2abe-8558-42b4-af50-f293b9b1422e",
+        "code": "",
+        "name": "KIT MILÃO",
         "obs": ""
       },
       {
-        "id": "971921b8-15bf-4bcb-ad7a-2e77249ca16e",
-        "code": "KT",
-        "name": "Kit com mala de rodinha, mochila Veneza e trocador",
+        "id": "22e31bb1-79cb-4510-babe-ca5527228e38",
+        "code": "",
+        "name": "KIT MADRI",
         "obs": ""
       },
       {
-        "id": "c0f97dfb-ceaf-4661-9b77-a5a5d9629735",
-        "code": "KB",
-        "name": "Kit com mala de rodinha, bolsa mamãe, mochila Veneza e trocador",
+        "id": "fd412a4c-a3bf-47bd-a706-091dee2adc3f",
+        "code": "",
+        "name": "PORTA MAMADEIRA",
         "obs": ""
       },
       {
-        "id": "5a57569b-3de4-4799-971c-1630ba9f11af",
-        "code": "KC",
-        "name": "Kit com mala de rodinha, bolsa da mamãe, mochila Veneza e trocador",
+        "id": "faaa1c96-b395-4771-a5a4-4a974604c144",
+        "code": "",
+        "name": "PORTA DOCUMENTOS",
         "obs": ""
       },
       {
-        "id": "ae456681-cae1-4324-97e5-c9cd00dd577f",
-        "code": "KD",
-        "name": "Kit com bolsa Madri, mochila Veneza e trocador",
-        "obs": ""
-      },
-      {
-        "id": "745ccae9-949c-4f3c-bedb-8ae9865427a2",
-        "code": "KE",
-        "name": "Kit com mala de rodinha e bolsa Madri",
-        "obs": ""
-      },
-      {
-        "id": "a64469ea-01db-4441-90a6-aca21fdaa6ff",
-        "code": "KF",
-        "name": "Kit com bolsa Madri, frasqueira e trocador",
-        "obs": ""
-      },
-      {
-        "id": "c23ab1b6-6016-4fc3-aa84-e6472fe41fdb",
-        "code": "KW",
-        "name": "Kit com mala de rodinha, mochila Veneza, bolsa Madri, 3 porta roupinhas, nécessaire e trocador",
+        "id": "7e4d355a-1154-49a1-bfc5-d1edad5ba9bf",
+        "code": "",
+        "name": "3 PORTA ROUPINHAS (SAQUINHOS DE TROCA)",
         "obs": ""
       }
     ],
     "listMaterials": [
       {
-        "id": "7ee5e270-8caf-48f9-a471-e2f1e7ffd134",
-        "code": "BR",
-        "name": "Brilhoso",
-        "obs": "",
-        "nameInner": "Perolisado"
+        "id": "b7f5426a-8199-475b-b52a-e92c65661db7",
+        "code": "",
+        "name": "PEROLISADO",
+        "obs": ""
       },
       {
-        "id": "6a2a31e2-ad5c-49f4-9b36-3a8574c8843e",
-        "code": "CD",
-        "name": "Cedro",
-        "obs": "",
-        "nameInner": "CD"
+        "id": "2d80aae1-ba5e-4c9a-83c5-b3719eb53783",
+        "code": "",
+        "name": "CD",
+        "obs": ""
       },
       {
-        "id": "68a47b81-ba38-402c-8023-5defb9e0a4f9",
-        "code": "JS",
-        "name": "Jeans",
-        "obs": "",
-        "nameInner": "Linho"
+        "id": "316c8faf-ebfd-4ed3-a9d3-c9c568f55981",
+        "code": "",
+        "name": "LINHO",
+        "obs": ""
       },
       {
-        "id": "540f0f79-ddb0-4c8c-9a1f-1d58089d90bf",
-        "code": "LI",
-        "name": "Liso",
-        "obs": "",
-        "nameInner": "Liso"
+        "id": "f6a93e01-b777-4a86-a131-90d7d88b38d6",
+        "code": "",
+        "name": "LISO",
+        "obs": ""
       },
       {
-        "id": "948f9afd-0409-406d-b971-188cb0ebf4a0",
-        "code": "MT",
-        "name": "Estampado ou Rasurado",
-        "obs": "",
-        "nameInner": "Estampa"
+        "id": "146bafc0-569a-4b42-8158-cd1133ae35d0",
+        "code": "",
+        "name": "ESTAMPA",
+        "obs": ""
       }
     ],
     "listMaterialColors": [
       {
-        "id": "1a3fc22a-d174-4355-b6cf-d119be2b34eb",
-        "code": "AB",
-        "name": "Azul Bebê",
-        "obs": "",
-        "nameInner": "Azul Bebê"
+        "id": "49bc7048-4130-4d1c-a5d6-225ff33f12ac",
+        "code": "",
+        "name": "AZUL BEBÊ",
+        "obs": ""
       },
       {
-        "id": "09b8e6c2-46de-4a62-a15c-5f2d4f1b70d0",
-        "code": "AM",
-        "name": "Azul Marinho",
-        "obs": "",
-        "nameInner": "Azul Marinho"
+        "id": "a9c902b0-dfa0-4eb8-a4aa-2d0e136451f5",
+        "code": "",
+        "name": "AZUL MARINHO",
+        "obs": ""
       },
       {
-        "id": "2ae3bdd0-0afa-4827-8e51-c1702a64a004",
-        "code": "BA",
-        "name": "Bailarina",
-        "obs": "",
-        "nameInner": "Bailarina"
+        "id": "7b2fb08b-571b-44df-aba4-fd2308972911",
+        "code": "",
+        "name": "BAILARINA",
+        "obs": ""
       },
       {
-        "id": "23b8fb3c-f819-43e2-ac09-f45bb9a70df0",
-        "code": "BE",
-        "name": "Bege",
-        "obs": "",
-        "nameInner": "Bege"
+        "id": "21fab01a-a9ea-464b-badb-4c7a4f4c561d",
+        "code": "",
+        "name": "BEGE",
+        "obs": ""
       },
       {
-        "id": "e508db73-12c5-4eb8-afc9-980d09aa4a8d",
-        "code": "BO",
-        "name": "Branco",
-        "obs": "",
-        "nameInner": "Branco"
+        "id": "79c2bb49-8b11-48a9-a160-0a5313e62f90",
+        "code": "",
+        "name": "BRANCO",
+        "obs": ""
       },
       {
-        "id": "e1fdb574-1d99-4b0f-8eba-42705a93a2f5",
-        "code": "BR",
-        "name": "Branco com Rosa",
-        "obs": "",
-        "nameInner": "Branco com Rosa"
+        "id": "edce6ed6-db41-42ac-ab1f-9b44bcd09aa2",
+        "code": "",
+        "name": "BRANCO COM ROSA",
+        "obs": ""
       },
       {
-        "id": "d49ebb4a-f036-47c5-ba1d-1d0e5c59ccaa",
-        "code": "CA",
-        "name": "Caramelo",
-        "obs": "",
-        "nameInner": "Caramelo"
+        "id": "5f1885dd-971b-42b2-bdc4-ae0a6de735c9",
+        "code": "",
+        "name": "CARAMELO",
+        "obs": ""
       },
       {
-        "id": "ee303fc0-4224-4c68-ab5b-00233245c634",
-        "code": "CC",
-        "name": "Cinza Claro",
-        "obs": "",
-        "nameInner": "Cinza Claro"
+        "id": "4a841053-3a4d-4fba-9422-6b8f05c65fcc",
+        "code": "",
+        "name": "CINZA",
+        "obs": ""
       },
       {
-        "id": "130a1886-8cb4-4b53-a094-2ff40f8afee1",
-        "code": "CE",
-        "name": "Cinza Escuro",
-        "obs": "",
-        "nameInner": "Cinza Escuro"
+        "id": "2f47b088-df58-4f52-a047-da26816b3880",
+        "code": "",
+        "name": "CINZA CHUMBO",
+        "obs": ""
       },
       {
-        "id": "0f44a159-d3ab-4f84-85b0-f3936aaac054",
-        "code": "CO",
-        "name": "Cinza Chumbo",
-        "obs": "",
-        "nameInner": "Cinza Chumbo"
+        "id": "a165e7cd-a21c-412f-a43c-063f29f4221c",
+        "code": "",
+        "name": "DINOSSAURO",
+        "obs": ""
       },
       {
-        "id": "3e168306-7a60-4b6f-b7f1-cfb19672a2b3",
-        "code": "DI",
-        "name": "Dinossauro",
-        "obs": "",
-        "nameInner": "Dinossauro"
+        "id": "8752698e-3d45-4379-9046-76804fafb3f4",
+        "code": "",
+        "name": "DOURADO LIGHT",
+        "obs": ""
       },
       {
-        "id": "66efbc78-97b6-4763-987f-359e3dd43e81",
-        "code": "DL",
-        "name": "Dourado Light",
-        "obs": "",
-        "nameInner": "Dourado Light"
+        "id": "4e9bb5ad-fe37-4805-a924-c96e091b9c64",
+        "code": "",
+        "name": "DOURADO",
+        "obs": ""
       },
       {
-        "id": "fb5e7dbd-5e0d-4324-b698-4d32598065d7",
-        "code": "DO",
-        "name": "Dourado",
-        "obs": "",
-        "nameInner": "Dourado"
+        "id": "45a7088f-72a4-451f-bb2e-0fccd336561f",
+        "code": "",
+        "name": "MARROM",
+        "obs": ""
       },
       {
-        "id": "de36022d-37c6-4f24-bb6e-c8897dc1713a",
-        "code": "MR",
-        "name": "Marrom",
-        "obs": "",
-        "nameInner": "Marrom"
+        "id": "b3bd384d-9460-4e31-abb3-7ad725ea2636",
+        "code": "",
+        "name": "NUDE ANTIGO",
+        "obs": ""
       },
       {
-        "id": "e1b14aaf-eeea-4fee-9aae-b4f5075e53c0",
-        "code": "NA",
-        "name": "Nude Antigo",
-        "obs": "",
-        "nameInner": "Nude Antigo"
+        "id": "b9210dbb-f4db-408c-ae94-aa6cd2a8bb0b",
+        "code": "",
+        "name": "NUDE",
+        "obs": ""
       },
       {
-        "id": "7d75ab22-3445-4915-b1c7-40f520c75d98",
-        "code": "NU",
-        "name": "Nude",
-        "obs": "",
-        "nameInner": "Nude"
+        "id": "e0b2c8e4-dc2a-43c9-83eb-d0e7be29bb9f",
+        "code": "",
+        "name": "PÉROLA",
+        "obs": ""
       },
       {
-        "id": "f2280455-152b-423b-82ca-83a40b753173",
-        "code": "PE",
-        "name": "Pérola",
-        "obs": "",
-        "nameInner": "Pérola"
+        "id": "ea90cb2c-50ce-456e-9df1-9d9412c2368d",
+        "code": "",
+        "name": "PRATA",
+        "obs": ""
       },
       {
-        "id": "a9e96d22-4016-411c-ac09-b57ea1a8d600",
-        "code": "PR",
-        "name": "Prata",
-        "obs": "",
-        "nameInner": "Prata"
+        "id": "e5d838dd-cb82-4aec-b600-3ac3ef115add",
+        "code": "",
+        "name": "PRETO",
+        "obs": ""
       },
       {
-        "id": "cdb5767f-dc86-4329-a73f-3980a3e9f7d9",
-        "code": "PT",
-        "name": "Preto",
-        "obs": "",
-        "nameInner": "Preto"
+        "id": "05a852ac-4356-4fd3-9c11-358ad9ae786b",
+        "code": "",
+        "name": "ROSA BEBÊ",
+        "obs": ""
       },
       {
-        "id": "2f654ae8-c71f-413e-af90-2f701f23726d",
-        "code": "RB",
-        "name": "Rosa (Bebê)",
-        "obs": "",
-        "nameInner": "Rosa Bebê"
+        "id": "968a1ce8-0e18-4b13-a6fa-77c03baf76c7",
+        "code": "",
+        "name": "ROSÊ",
+        "obs": ""
       },
       {
-        "id": "f952fa69-ae37-48c5-8ad7-af4fee4a4d1d",
-        "code": "RO",
-        "name": "Rosê",
-        "obs": "",
-        "nameInner": "Rosê"
+        "id": "5e509378-5df0-4603-a95e-05d58a414005",
+        "code": "",
+        "name": "SAFARI",
+        "obs": ""
       },
       {
-        "id": "dc33671b-b4ad-4b69-8a9e-b7c08f485f2e",
-        "code": "SA",
-        "name": "Safari",
-        "obs": "",
-        "nameInner": "Safari"
+        "id": "0179f41a-fb89-4f22-a7fd-8fb8e2d3094a",
+        "code": "",
+        "name": "VERDE BEBÊ",
+        "obs": ""
       },
       {
-        "id": "d9dac06b-40de-4322-abfc-533137eb091e",
-        "code": "VC",
-        "name": "Verde Claro",
-        "obs": "",
-        "nameInner": "Verde Bebê"
+        "id": "10b8864d-0b42-49b5-a961-77b4d5535443",
+        "code": "",
+        "name": "VERDE ESCURO",
+        "obs": ""
       },
       {
-        "id": "48de7d57-4639-4d18-bf21-e78d5c7f54a7",
-        "code": "VE",
-        "name": "Verde Escuro",
-        "obs": "",
-        "nameInner": "Verde Escuro"
-      },
-      {
-        "id": "5f97490b-f112-4c39-9403-4c2209907343",
-        "code": "VM",
-        "name": "Vermelho",
-        "obs": "",
-        "nameInner": "Vermelho"
+        "id": "5b6df528-90e8-442f-a738-a791ccf5b792",
+        "code": "",
+        "name": "VERMELHO",
+        "obs": ""
       }
     ],
     "listTextures": [
       {
-        "id": "446ad9bf-4757-4d13-9a8e-04ea1cabf438",
-        "code": "MM",
-        "name": "Metalassê",
-        "obs": "",
-        "nameInner": "Metalassê"
+        "id": "205eaefe-1d7d-428c-9d57-f9a95bf6b3fc",
+        "code": "",
+        "name": "MATELASSÊ",
+        "obs": ""
       },
       {
-        "id": "7788dd72-4010-4602-8aab-c593d76e704d",
-        "code": "MF",
-        "name": "Flores",
-        "obs": "",
-        "nameInner": "Flores"
+        "id": "15ee6f58-ac23-4f6d-b587-5449e1314782",
+        "code": "",
+        "name": "FLORES",
+        "obs": ""
       },
       {
-        "id": "32d422a4-b98d-4a7e-b99f-ce1feab278fc",
-        "code": "MB",
-        "name": "Borboletas",
-        "obs": "",
-        "nameInner": "Borboletas"
+        "id": "a48246ac-f0b5-4bd6-b1af-3823dd681287",
+        "code": "",
+        "name": "BORBOLETAS",
+        "obs": ""
+      },
+      {
+        "id": "b59f20cb-838e-4fa7-bd88-0072f639398d",
+        "code": "",
+        "name": "PÉROLAS",
+        "obs": ""
       }
     ],
     "listPockets": [
       {
-        "id": "f66b7eba-1acb-4dd2-ad20-5a8dc8d755d0",
-        "code": "BB",
-        "name": "Bolso Branco",
-        "obs": "",
-        "nameInner": "Bolso Branco"
+        "id": "4c95f79b-5ccd-4f92-b5c4-e3254ca02208",
+        "code": "",
+        "name": "BOLSO BRANCO",
+        "obs": ""
       },
       {
-        "id": "c37c7f60-15fd-49ef-b090-2fa50e899af0",
-        "code": "BM",
-        "name": "Bolso Caramelo",
-        "obs": "",
-        "nameInner": "Bolso Caramelo"
+        "id": "d71c8d8b-2876-4452-8538-a7c2ac0330df",
+        "code": "",
+        "name": "BOLSO CARAMELO",
+        "obs": ""
       }
     ],
     "listDetails": [
       {
-        "id": "86435182-3268-4a1f-9ff2-202ab5e3d621",
-        "code": "DA",
-        "name": "Azul Marinho",
-        "obs": "",
-        "nameInner": "Azul Marinho"
+        "id": "befaa816-cb01-4302-8576-d10d36a6b923",
+        "code": "",
+        "name": "AZUL MARINHO",
+        "obs": ""
       },
       {
-        "id": "2af574e6-1306-4fdb-9b4d-11558008a78d",
-        "code": "DC",
-        "name": "Caramelo",
-        "obs": "",
-        "nameInner": "Caramelo"
+        "id": "e46d2ecb-ca9e-4d22-9f18-08d78b2c50df",
+        "code": "",
+        "name": "CARAMELO",
+        "obs": ""
       },
       {
-        "id": "6ab8ed39-6984-4afd-b7db-a90c848b73ba",
-        "code": "DR",
-        "name": "Rosa Bebê",
-        "obs": "",
-        "nameInner": "Rosa Bebê"
+        "id": "5b89cc3e-be20-4645-b63f-ef8cff77f4d0",
+        "code": "",
+        "name": "ROSA BEBÊ",
+        "obs": ""
       },
       {
-        "id": "0e1983a4-4f02-4c67-b2b2-9573151b4184",
-        "code": "DZ",
-        "name": "Azul Bebê",
-        "obs": "",
-        "nameInner": "Azul Bebê"
+        "id": "f82e6c26-5288-4aff-b4b3-0f74312aacf2",
+        "code": "",
+        "name": "AZUL BEBÊ",
+        "obs": ""
       }
     ],
     "listBands": [
       {
-        "id": "40cdd97d-8b83-486d-be31-6dfd489f97f6",
-        "code": "F",
-        "name": "Faixa",
-        "obs": "",
-        "nameInner": "Faixa"
+        "id": "b0130255-ef1f-440a-bdc7-1e5c41708658",
+        "code": "",
+        "name": "FAIXA",
+        "obs": ""
       },
       {
-        "id": "a1b2a154-14fb-47ec-9b41-dc291196714e",
-        "code": "T",
-        "name": "Faixa Vertical",
-        "obs": "",
-        "nameInner": "Faixa Vertical"
+        "id": "39a7c4da-681a-4962-835d-d24959c4b6d3",
+        "code": "",
+        "name": "FAIXA VERTICAL",
+        "obs": ""
       }
     ],
     "listBandColors": [
       {
-        "id": "1361a3e1-4356-409c-8cf2-d18f4354ceb8",
-        "code": "AB",
-        "name": "Azul Bebê",
-        "obs": "",
-        "nameInner": "Azul Bebê"
+        "id": "0da43d50-1dc7-4430-b0da-e5976d8f9c48",
+        "code": "",
+        "name": "AZUL BEBÊ",
+        "obs": ""
       },
       {
-        "id": "f1a02842-7a97-4ef5-bcbf-2a3b80fcfeb1",
-        "code": "AD",
-        "name": "Azul Marinho com Dourado",
-        "obs": "",
-        "nameInner": "Azul Marinho c/ Dourado"
+        "id": "44af41c5-32ea-4aab-a494-405a0d8548ab",
+        "code": "",
+        "name": "AZUL MARINHO C/ DOURADO",
+        "obs": ""
       },
       {
-        "id": "bb645133-6b53-4657-96e5-117cb01a0ca9",
-        "code": "AK",
-        "name": "Azul Bebê com listra branca",
-        "obs": "",
-        "nameInner": "Azul Bebê 1 C/ 1 listra Branca"
+        "id": "64dc465e-51e8-40d0-9c5c-c18c0eb345c5",
+        "code": "",
+        "name": "AZUL BEBÊ C/ 1 LISTRA BRANCA",
+        "obs": ""
       },
       {
-        "id": "e9d7818d-093e-42c8-861e-6a3e21c34738",
-        "code": "AL",
-        "name": "Azul Marinho com listra branca",
-        "obs": "",
-        "nameInner": "Azul M. listra Branca"
+        "id": "d62ad139-6966-4771-9893-7e7753a517fb",
+        "code": "",
+        "name": "AZUL MARINHO C/ BEGE",
+        "obs": ""
       },
       {
-        "id": "587e9ddb-9e28-479d-9840-d565a5a015e2",
-        "code": "AM",
-        "name": "Azul Marinho",
-        "obs": "",
-        "nameInner": "Azul Marinho"
+        "id": "076c425e-43c0-4e61-a23d-db04f64b508d",
+        "code": "",
+        "name": "AZUL MARINHO",
+        "obs": ""
       },
       {
-        "id": "281795a1-133e-4e6e-a8a3-7c64619f4dd4",
-        "code": "AT",
-        "name": "Azul Bebê com duas listras brancas",
-        "obs": "",
-        "nameInner": "Azul Bebê C/ 2 listra Branca"
+        "id": "0ace0c36-2b8b-4bce-b7e9-76fb98912bc5",
+        "code": "",
+        "name": "AZUL BEBÊ C/ 2 LISTRA BRANCA",
+        "obs": ""
       },
       {
-        "id": "59836e12-ad5f-447c-a407-d162de6a8a8c",
-        "code": "AX",
-        "name": "Azul Marinho com vermelho e branco",
-        "obs": "",
-        "nameInner": "Azul Marinho C/ Vermelho C/ Branco"
+        "id": "0e5885c7-1c41-4761-a488-c68312dfbce7",
+        "code": "",
+        "name": "AZUL MARINHO C/ VERMELHO C/ BRANCO",
+        "obs": ""
       },
       {
-        "id": "cc566566-d28e-437d-ad2b-79b5b5957568",
-        "code": "BC",
-        "name": "Bege Claro",
-        "obs": "",
-        "nameInner": "Bege Claro"
+        "id": "1a570284-c3df-4598-b5e4-c01e5ca071f8",
+        "code": "",
+        "name": "BEGE CLARO",
+        "obs": ""
       },
       {
-        "id": "1bcc1a76-6bef-4032-a471-e9fd7b5954b7",
-        "code": "BE",
-        "name": "Bege Escuro",
-        "obs": "",
-        "nameInner": "Bege Escuro"
+        "id": "e5f794b1-aeda-4129-b3fd-bea6766bbe4e",
+        "code": "",
+        "name": "BEGE ESCURO",
+        "obs": ""
       },
       {
-        "id": "cf22d148-628a-4dd8-a66a-6168f0c878e6",
-        "code": "BL",
-        "name": "Bege Listrada",
-        "obs": "",
-        "nameInner": "Bege Listrado"
+        "id": "1642469d-a2a5-4a56-ab03-9b9589ac0c3e",
+        "code": "",
+        "name": "BEGE LISTRADO",
+        "obs": ""
       },
       {
-        "id": "0f44f775-ecee-4e9b-86e3-a90ab9aa6631",
-        "code": "CA",
-        "name": "Caramelo",
-        "obs": "",
-        "nameInner": "Caramelo"
+        "id": "13adbd5f-4714-47e6-8633-71b7dec91799",
+        "code": "",
+        "name": "CARAMELO",
+        "obs": ""
       },
       {
-        "id": "18094d3e-2e9a-4504-8371-f4867c67e06c",
-        "code": "CB",
-        "name": "Cinza com Branco",
-        "obs": "",
-        "nameInner": "Cinza C/ Branco"
+        "id": "5bceb0cb-0588-4aa8-9f06-58362b361444",
+        "code": "",
+        "name": "CINZA C/ BRANCO",
+        "obs": ""
       },
       {
-        "id": "8e5560c2-8fb6-48c8-9323-673aaec819f4",
-        "code": "CI",
-        "name": "Cinza",
-        "obs": "",
-        "nameInner": "Cinza"
+        "id": "1f5dc0c9-6533-427a-8430-2fd0cf7570f7",
+        "code": "",
+        "name": "CINZA",
+        "obs": ""
       },
       {
-        "id": "4df43678-d5be-40df-ace3-208e0e5a97ac",
-        "code": "CR",
-        "name": "Cinza com Rosa",
-        "obs": "",
-        "nameInner": "Cinza C/ Rosa"
+        "id": "2ae0550d-7c46-4578-b2a8-c428b891a637",
+        "code": "",
+        "name": "CINZA C/ ROSA",
+        "obs": ""
       },
       {
-        "id": "e6479f58-4ed2-4462-b623-4da49029ab37",
-        "code": "LL",
-        "name": "Lilás",
-        "obs": "",
-        "nameInner": "Lilás"
+        "id": "bf833bfa-5eca-49b3-97f6-baac3a763640",
+        "code": "",
+        "name": "LILÁS",
+        "obs": ""
       },
       {
-        "id": "5aa526dd-74a9-4ada-9a57-6b44b90d6127",
-        "code": "MR",
-        "name": "Marrom",
-        "obs": "",
-        "nameInner": "Marrom"
+        "id": "2595ae92-f709-499f-9c1b-6f77e4adf146",
+        "code": "",
+        "name": "MARROM",
+        "obs": ""
       },
       {
-        "id": "b063ca3c-1c12-4029-8280-f8d94ae97197",
-        "code": "PI",
-        "name": "Pink",
-        "obs": "",
-        "nameInner": "Pink"
+        "id": "0099c553-3799-4cc9-ac12-66fad582d487",
+        "code": "",
+        "name": "PINK",
+        "obs": ""
       },
       {
-        "id": "050587f9-08f1-468d-9e71-af06a137c89a",
-        "code": "PT",
-        "name": "Preta",
-        "obs": "",
-        "nameInner": "Preto"
+        "id": "d34ab026-3dc5-41b2-a532-59094a3d177c",
+        "code": "",
+        "name": "PRETO",
+        "obs": ""
       },
       {
-        "id": "fb299ac8-f911-4bb8-a17c-23d0dfbb6eb9",
-        "code": "RA",
-        "name": "Rosa Antigo",
-        "obs": "",
-        "nameInner": "Rosa Antigo"
+        "id": "7c14eec4-03c9-4842-85fb-99df5ea347fb",
+        "code": "",
+        "name": "ROSA ANTIGO",
+        "obs": ""
       },
       {
-        "id": "1f2dfb67-39a9-4cd6-8a5b-0cc7f4419e32",
-        "code": "RB",
-        "name": "Rosa Bebê",
-        "obs": "",
-        "nameInner": "Rosa Bebê"
+        "id": "92b01c07-65e2-418e-a767-89da86cac71a",
+        "code": "",
+        "name": "ROSA BEBÊ",
+        "obs": ""
       },
       {
-        "id": "bcaf4baf-b054-4d2b-9bf6-b338fd7b8a4b",
-        "code": "RL",
-        "name": "Rosa Listrada",
-        "obs": "",
-        "nameInner": "Rosa Listrada"
+        "id": "81f44e72-1b11-4e4f-b0a3-f8f41442fc42",
+        "code": "",
+        "name": "ROSA C/ 2 LISTRA BRANCA",
+        "obs": ""
       },
       {
-        "id": "3b683aeb-a80d-41ba-9972-376de56ff150",
-        "code": "RO",
-        "name": "Rosê",
-        "obs": "",
-        "nameInner": "Rosê"
+        "id": "500b3644-07c5-4972-9ffe-18efeec3176a",
+        "code": "",
+        "name": "ROSÉ",
+        "obs": ""
       },
       {
-        "id": "793df118-7638-40ba-8aa3-202e26f08916",
-        "code": "RR",
-        "name": "Rosê com Branco",
-        "obs": "",
-        "nameInner": "Rosê C/ Branco"
+        "id": "73ea8ab9-2ca8-46b7-92c5-d3d6d54e7cad",
+        "code": "",
+        "name": "ROSÉ C/ BRANCO",
+        "obs": ""
       },
       {
-        "id": "57c48361-ec72-41ca-b711-993bbbbd95e9",
-        "code": "RZ",
-        "name": "Rosa com Branco",
-        "obs": "",
-        "nameInner": "Rosa C/ Branco"
+        "id": "b6f8c38f-0290-47bf-80d1-8465a86b5972",
+        "code": "",
+        "name": "ROSA C/ 1 LISTRA BRANCA",
+        "obs": ""
       },
       {
-        "id": "5bd21d5f-f437-436e-8496-34c70cc2d55b",
-        "code": "VA",
-        "name": "Vermelho com Azul Marinho",
-        "obs": "",
-        "nameInner": "Vermelho C/ Azul Marinho"
+        "id": "c023b6f4-0fcb-432f-b4fc-09cc38967eb3",
+        "code": "",
+        "name": "VERMELHO C/ AZUL MARINHO",
+        "obs": ""
       },
       {
-        "id": "1ab9958d-655d-4958-a483-caf516c42712",
-        "code": "VB",
-        "name": "Verde com Branco e Cinza",
-        "obs": "",
-        "nameInner": "Verde C/ Branco E Cinza"
+        "id": "28041a16-2f1a-4bbb-a22a-8ff0046b1115",
+        "code": "",
+        "name": "VERDE BEBÊ",
+        "obs": ""
       },
       {
-        "id": "ee87143e-4d73-410e-99f7-8c506a293f20",
-        "code": "VC",
-        "name": "Verde Claro",
-        "obs": "",
-        "nameInner": "Verde Bebê"
+        "id": "6a886ad2-ad5c-490f-813c-118df78cb363",
+        "code": "",
+        "name": "VERDE ESCURO",
+        "obs": ""
       },
       {
-        "id": "493c24f6-7563-4f75-8712-db6aafcef1dc",
-        "code": "VE",
-        "name": "Verde Escuro",
-        "obs": "",
-        "nameInner": "Verde Escuro"
+        "id": "5520faa6-32ab-4d4c-b983-1ad729f47a2f",
+        "code": "",
+        "name": "VERMELHO",
+        "obs": ""
       },
       {
-        "id": "f1924732-42f3-4c8f-ba4d-58724eedfb36",
-        "code": "VM",
-        "name": "Vermelho",
-        "obs": "",
-        "nameInner": "Vermelho"
+        "id": "039a3409-03ae-4ed5-9587-b7a576fbfaae",
+        "code": "",
+        "name": "VERDE TIFFANY",
+        "obs": ""
       },
       {
-        "id": "6ca80085-d113-4d53-9483-abd3a4b5ab98",
-        "code": "VT",
-        "name": "Verde Tiffany",
-        "obs": "",
-        "nameInner": "Verde Tiffany"
+        "id": "46368355-fc75-486a-b5aa-f9fc63ae4d30",
+        "code": "",
+        "name": "AZUL ANTIGO",
+        "obs": ""
       }
     ],
     "listAccessories": [
       {
-        "id": "2b9a16d4-a49c-4db4-9dbc-43bb73f9f56f",
-        "code": "L",
-        "name": "Laço",
-        "obs": "",
-        "nameInner": "Laço"
+        "id": "fe9dd405-687d-40bf-81c8-127484ed83e4",
+        "code": "",
+        "name": "LAÇO",
+        "obs": ""
       },
       {
-        "id": "8347d790-d5b5-4be0-8cdd-a1a25d61038b",
-        "code": "P",
-        "name": "Pérola e Laço",
-        "obs": "",
-        "nameInner": "Pérola e Laço"
-      },
-      {
-        "id": "4af93360-be88-473b-bbcc-a08ee4c4ecc7",
-        "code": "R",
-        "name": "Pérola e Urso",
-        "obs": "",
-        "nameInner": "Pérola e Urso"
-      },
-      {
-        "id": "062e168d-569e-484a-9d95-a80fb70f44c9",
-        "code": "U",
-        "name": "Urso",
-        "obs": "",
-        "nameInner": "Urso"
+        "id": "6361ac29-bd37-428a-980e-16555b2a2914",
+        "code": "",
+        "name": "URSO",
+        "obs": ""
       }
     ]
   }

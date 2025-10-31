@@ -72,11 +72,12 @@ class __ProductDetailDialogState extends State<_ProductDetailDialog> {
                       title: RichText(
                         text: TextSpan(
                           children: [
-                            TextSpan(
-                              text: e.code,
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                            TextSpan(text: " - ${e.name}"),
+                            // TextSpan(
+                            //   text: e.code,
+                            //   style: TextStyle(fontWeight: FontWeight.bold),
+                            // ),
+                            // TextSpan(text: " - ${e.name}"),
+                            TextSpan(text: e.name),
                           ],
                           style: Theme.of(context).textTheme.bodyLarge,
                         ),

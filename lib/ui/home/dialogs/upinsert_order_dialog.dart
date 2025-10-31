@@ -634,7 +634,7 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                                         controller: _obsController,
                                         maxLines: 6,
                                         decoration: InputDecoration(
-                                          label: Text("Observações"),
+                                          label: Text("Observações do pedido"),
                                         ),
                                         onChanged: (value) {
                                           orderModel.obs = value;

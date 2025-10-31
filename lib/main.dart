@@ -11,9 +11,6 @@ void main() async {
 
   MainProvider mainController = MainProvider();
 
-  // final prefs = await SharedPreferences.getInstance();
-  // prefs.clear();
-
   runApp(
     MultiProvider(
       providers: [ChangeNotifierProvider(create: (_) => mainController)],

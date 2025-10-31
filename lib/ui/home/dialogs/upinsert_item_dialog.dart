@@ -284,21 +284,21 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                             spacing: 16,
                             children: [
                               TextFormField(
-                                controller: nameEmbroideredController,
-                                style: Theme.of(context).textTheme.titleMedium,
-                                decoration: InputDecoration(
-                                  border: OutlineInputBorder(),
-                                  prefixIcon: Icon(Icons.abc),
-                                  label: Text("NOME no bordado"),
-                                ),
-                              ),
-                              TextFormField(
                                 controller: initialsEmbroideredController,
                                 style: Theme.of(context).textTheme.titleMedium,
                                 decoration: InputDecoration(
                                   border: OutlineInputBorder(),
                                   prefixIcon: Icon(Icons.abc),
                                   label: Text("INICIAIS no bordado"),
+                                ),
+                              ),
+                              TextFormField(
+                                controller: nameEmbroideredController,
+                                style: Theme.of(context).textTheme.titleMedium,
+                                decoration: InputDecoration(
+                                  border: OutlineInputBorder(),
+                                  prefixIcon: Icon(Icons.abc),
+                                  label: Text("NOME no bordado"),
                                 ),
                               ),
                             ],
@@ -378,7 +378,7 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                             maxLines: 5,
                             decoration: InputDecoration(
                               border: OutlineInputBorder(),
-                              label: Text("Observações"),
+                              label: Text("Observações do item"),
                             ),
                           ),
                         ],

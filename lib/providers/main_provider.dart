@@ -21,9 +21,10 @@ class MainProvider extends ChangeNotifier {
 
   List<PersonClient> listClients = [];
 
-  Future<void> onInitialize() async {
+  Future<void> fetchOrdersAndClients() async {
     listOrder = await LocalDataService.instance.readListOrders();
-    listOrder.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    listOrder.removeWhere((e) => orderItemExists(e));
+    listOrder.sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
     listClients = await LocalDataService.instance.readListPersons();
   }
@@ -133,9 +134,9 @@ class MainProvider extends ChangeNotifier {
         case FrameType.noFrame:
           result += "**SEM MOLDURA**\n\n";
         case FrameType.standard:
-          result += "**MOLDURA PADRÃO**\n\n";
+          result += "**NA MOLDURA PADRÃO**\n\n";
         case FrameType.foliage:
-          result += "**BRASÃO DE FOLHAGENS**\n\n";
+          result += "**NO BRASÃO DE FOLHAGENS**\n\n";
       }
     }
 
@@ -295,7 +296,7 @@ class MainProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  String formatOrderText(OrderModel order, {int leftCol = 40}) {
+  String formatOrderText(OrderModel order, {int leftCol = 50}) {
     String result = "";
 
     for (OrderItem orderItem in order.listItems) {
@@ -348,8 +349,9 @@ class MainProvider extends ChangeNotifier {
 
       itemText += item!.name;
 
-      if (orderItem.nameEmbroidered.isNotEmpty) {
-        itemText += "".padRight(20);
+      if (orderItem.nameEmbroidered.isNotEmpty ||
+          orderItem.initialsEmbroidered.isNotEmpty) {
+        itemText += "".padRight(leftCol);
         if (orderItem.initialsEmbroidered != "") {
           itemText += "${orderItem.initialsEmbroidered}/";
         }
@@ -358,10 +360,15 @@ class MainProvider extends ChangeNotifier {
           itemText += " (SOBREPOSTO)";
         } else {
           itemText += " (";
+          if (orderItem.isCursiveLetter) {
+            itemText += "LETRA CURSIVA ";
+          } else {
+            itemText += "LETRA DE FORMA ";
+          }
           itemText += switch (orderItem.frameType) {
             FrameType.noFrame => "SEM MOLDURA",
-            FrameType.standard => "MOLDURA PADRÃO",
-            FrameType.foliage => "BRASÃO DE FOLHAGENS",
+            FrameType.standard => "NA MOLDURA PADRÃO",
+            FrameType.foliage => "NO BRASÃO DE FOLHAGENS",
           };
           itemText += ")";
         }
@@ -374,27 +381,21 @@ class MainProvider extends ChangeNotifier {
 
       if (texture != null) {
         itemText += "C/ ${texture.name} ";
-      } else {
-        itemText += "S/ TEXTURA ";
       }
 
       if (pocket != null) {
         itemText += "C/ ${pocket.name} ";
-      } else {
-        itemText += "S/ BOLSO ";
       }
 
       if (detail != null) {
         itemText += "C/ DET. ${detail.name} ";
-      } else {
-        itemText += "S/ DET. ";
       }
 
       if (band != null) {
         itemText += "C/ ${band.name} ";
         itemText += "${bandColor?.name ?? ""} ";
       } else {
-        itemText += "S/ FAIXA ";
+        itemText += "SEM FAIXA ";
       }
 
       if (accessory != null) {
@@ -402,15 +403,20 @@ class MainProvider extends ChangeNotifier {
       }
 
       if (orderItem.obs != "") {
-        itemText += "\nOBSERVAÇÕES:";
+        itemText += "\nOBSERVAÇÕES DO ITEM:";
         itemText += "\n${orderItem.obs}";
       }
 
       result += "\n\n$itemText";
     }
 
-    result += "\n\nOBSERVAÇÕES:\n";
-    result += order.obs;
+    if (order.obs != "" || order.isUrgent) {
+      result += "\n\nOBSERVAÇÕES:\n";
+      if (order.isUrgent) {
+        result += "URGENTE\n";
+      }
+      result += order.obs;
+    }
 
     return result.trim().toUpperCase();
   }
@@ -441,5 +447,14 @@ class MainProvider extends ChangeNotifier {
     LocalDataService.instance.saveListClients(listClients);
     LocalDataService.instance
         .saveStorageLocal(storage, localData.storageVersion);
+  }
+
+  bool orderItemExists(OrderModel order) {
+    for (OrderItem item in order.listItems) {
+      if (storage.listItems.where((e) => e.id == item.id).isEmpty) {
+        return false;
+      }
+    }
+    return true;
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import '../../../providers/main_provider.dart';
+import '../../../services/local_data_service.dart';
 import '../../_core/snackbars.dart';
 import 'package:provider/provider.dart';
 
@@ -108,15 +109,30 @@ class HomeDrawer extends StatelessWidget {
                 ),
               ),
             ),
-            FutureBuilder(
-              future: PackageInfo.fromPlatform(),
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.done &&
-                    snapshot.hasData) {
-                  return Text(snapshot.data!.version);
-                }
-                return SizedBox();
-              },
+            Row(
+              children: [
+                FutureBuilder(
+                  future: PackageInfo.fromPlatform(),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.done &&
+                        snapshot.hasData) {
+                      return Text(snapshot.data!.version);
+                    }
+                    return SizedBox();
+                  },
+                ),
+                Text(" - "),
+                FutureBuilder(
+                  future: LocalDataService.instance.fetchLocalVersion(),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.done &&
+                        snapshot.hasData) {
+                      return Text(snapshot.data!.toString());
+                    }
+                    return SizedBox();
+                  },
+                ),
+              ],
             ),
           ],
         ),

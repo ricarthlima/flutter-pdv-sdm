@@ -61,13 +61,14 @@ class ProductDetailSelectItem extends StatelessWidget {
                           RichText(
                             text: TextSpan(
                               children: [
-                                TextSpan(
-                                  text: value!.code,
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                TextSpan(text: " - ${value!.name}"),
+                                // TextSpan(
+                                //   text: value!.code,
+                                //   style: TextStyle(
+                                //     fontWeight: FontWeight.bold,
+                                //   ),
+                                // ),
+                                // TextSpan(text: " - ${value!.name}"),
+                                TextSpan(text: value!.name),
                               ],
                               style: Theme.of(context).textTheme.bodyLarge,
                             ),
