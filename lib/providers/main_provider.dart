@@ -1,7 +1,9 @@
 import 'dart:math';
 
+import 'package:csv/csv.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_lilibaby/models/enums/frame_type.dart';
+import 'package:uuid/uuid.dart';
 
 import '../_core/helpers/detail_types.dart';
 import '../_core/helpers/export_import_json_file.dart';
@@ -13,13 +15,22 @@ import '../models/order_item.dart';
 import '../models/person_client.dart';
 import '../models/product_detail.dart';
 import '../services/local_data_service.dart';
-import '../services/remote_service.dart';
 
 class MainProvider extends ChangeNotifier {
-  Storage storage = Storage.empty();
+  Storage currentStorage = Storage.empty();
+  List<Storage> listStorage = [];
+
   List<OrderModel> listOrder = [];
 
   List<PersonClient> listClients = [];
+
+  int currentVersion = 0;
+
+  List<Storage> get listStorageSorted {
+    List<Storage> result = List<Storage>.from(listStorage);
+    result.sort((a, b) => b.version.compareTo(a.version));
+    return result;
+  }
 
   Future<void> fetchOrdersAndClients() async {
     listOrder = await LocalDataService.instance.readListOrders();
@@ -29,20 +40,30 @@ class MainProvider extends ChangeNotifier {
     listClients = await LocalDataService.instance.readListPersons();
   }
 
-  Future<void> fillFromRemote(int version) async {
-    storage = await RealtimeService.instance.fetchFromRemote();
-    await LocalDataService.instance.saveStorageLocal(storage, version);
-  }
+  // Future<void> fillFromRemote(int version) async {
+  //   storageActive = await RealtimeService.instance.fetchFromRemote();
+  //   await LocalDataService.instance.saveStorageLocal(storageActive, version);
+  // }
 
   Future<void> fillFromLocal() async {
-    storage = await LocalDataService.instance.fetchStorageFromLocal();
+    currentVersion = await LocalDataService.instance.fetchLocalVersion();
+    listStorage = await LocalDataService.instance.fetchAllStorageFromLocal();
+    final query = listStorage.where((e) => e.version == currentVersion);
+
+    if (query.isNotEmpty) {
+      currentStorage = query.first;
+    } else {
+      currentStorage = listStorage.last;
+      currentVersion = listStorage.last.version;
+      await LocalDataService.instance.setLocalVersion(currentVersion);
+    }
   }
 
   Future<void> saveOrder(OrderModel orderModel) async {
     int index = listOrder.indexWhere((e) => e.id == orderModel.id);
 
     if (index == -1) {
-      listOrder.add(orderModel);
+      listOrder.add(orderModel.copyWith(storageVersion: currentVersion));
     } else {
       listOrder[index] = orderModel;
     }
@@ -53,71 +74,89 @@ class MainProvider extends ChangeNotifier {
     LocalDataService.instance.saveListOrders(listOrder);
   }
 
+  Storage _defineStorage(int? storageVersion) {
+    Storage localStorage = currentStorage.copyWith();
+
+    if (storageVersion != null) {
+      final query = listStorage.where((e) => e.version == storageVersion);
+
+      if (query.isNotEmpty) {
+        localStorage = query.first;
+      }
+    }
+
+    return localStorage;
+  }
+
   ProductDetail? getProductDetail({
     required OrderDetail detail,
     required DetailTypes type,
+    required int? storageVersion,
   }) {
     if (detail.id == null) return null;
+
+    Storage localStorage = _defineStorage(storageVersion);
+
     switch (type) {
       case DetailTypes.item:
-        return storage.listItems.firstWhere((e) => e.id == detail.id);
+        return localStorage.listItems.firstWhere((e) => e.id == detail.id);
       case DetailTypes.material:
-        return storage.listMaterials.firstWhere((e) => e.id == detail.id);
+        return localStorage.listMaterials.firstWhere((e) => e.id == detail.id);
       case DetailTypes.materialColor:
-        return storage.listMaterialColors.firstWhere(
+        return localStorage.listMaterialColors.firstWhere(
           (e) => e.id == detail.id,
         );
       case DetailTypes.texture:
-        return storage.listTextures.firstWhere((e) => e.id == detail.id);
+        return localStorage.listTextures.firstWhere((e) => e.id == detail.id);
       case DetailTypes.pocket:
-        return storage.listPockets.firstWhere((e) => e.id == detail.id);
+        return localStorage.listPockets.firstWhere((e) => e.id == detail.id);
       case DetailTypes.detail:
-        return storage.listDetails.firstWhere((e) => e.id == detail.id);
+        return localStorage.listDetails.firstWhere((e) => e.id == detail.id);
       case DetailTypes.band:
-        return storage.listBands.firstWhere((e) => e.id == detail.id);
+        return localStorage.listBands.firstWhere((e) => e.id == detail.id);
       case DetailTypes.bandColor:
-        return storage.listBandColors.firstWhere((e) => e.id == detail.id);
+        return localStorage.listBandColors.firstWhere((e) => e.id == detail.id);
       case DetailTypes.accessory:
-        return storage.listAccessories.firstWhere(
+        return localStorage.listAccessories.firstWhere(
           (e) => e.id == detail.id,
         );
     }
   }
 
-  String orderItemToMarkdown(OrderItem item) {
+  String orderItemToMarkdown(OrderItem item, int? storageVersion) {
     String result = "";
     result +=
-        "**Item:** ${getProductDetail(detail: item.item, type: DetailTypes.item)!.name}\n\n";
+        "**Item:** ${getProductDetail(detail: item.item, type: DetailTypes.item, storageVersion: storageVersion)!.name}\n\n";
 
     result +=
-        "**Material:** ${getProductDetail(detail: item.material, type: DetailTypes.material)!.name}\n\n";
+        "**Material:** ${getProductDetail(detail: item.material, type: DetailTypes.material, storageVersion: storageVersion)!.name}\n\n";
 
     result +=
-        "**Cor do material:** ${getProductDetail(detail: item.materialColor, type: DetailTypes.materialColor)!.name}\n\n";
+        "**Cor do material:** ${getProductDetail(detail: item.materialColor, type: DetailTypes.materialColor, storageVersion: storageVersion)!.name}\n\n";
 
     if (item.texture.id != null) {
       result +=
-          "**Textura:** ${getProductDetail(detail: item.texture, type: DetailTypes.texture)!.name}\n\n";
+          "**Textura:** ${getProductDetail(detail: item.texture, type: DetailTypes.texture, storageVersion: storageVersion)!.name}\n\n";
     }
     if (item.pocket.id != null) {
       result +=
-          "**Bolso:** ${getProductDetail(detail: item.pocket, type: DetailTypes.pocket)!.name}\n\n";
+          "**Bolso:** ${getProductDetail(detail: item.pocket, type: DetailTypes.pocket, storageVersion: storageVersion)!.name}\n\n";
     }
     if (item.detail.id != null) {
       result +=
-          "**Detalhe:** ${getProductDetail(detail: item.detail, type: DetailTypes.detail)!.name}\n\n";
+          "**Detalhe:** ${getProductDetail(detail: item.detail, type: DetailTypes.detail, storageVersion: storageVersion)!.name}\n\n";
     }
     if (item.band.id != null) {
       result +=
-          "**Faixa:** ${getProductDetail(detail: item.band, type: DetailTypes.band)!.name}\n\n";
+          "**Faixa:** ${getProductDetail(detail: item.band, type: DetailTypes.band, storageVersion: storageVersion)!.name}\n\n";
     }
     if (item.bandColor.id != null) {
       result +=
-          "**Cor da Faixa:** ${getProductDetail(detail: item.bandColor, type: DetailTypes.bandColor)!.name}\n\n";
+          "**Cor da Faixa:** ${getProductDetail(detail: item.bandColor, type: DetailTypes.bandColor, storageVersion: storageVersion)!.name}\n\n";
     }
 
     result +=
-        "**Acessórios:** ${getProductDetail(detail: item.accessory, type: DetailTypes.accessory)!.name}\n\n";
+        "**Acessórios:** ${getProductDetail(detail: item.accessory, type: DetailTypes.accessory, storageVersion: storageVersion)!.name}\n\n";
 
     result += "**Nome no bordado**: ${item.nameEmbroidered}\n\n";
     result += "**Iniciais no bordado**: ${item.initialsEmbroidered}\n\n";
@@ -269,6 +308,7 @@ class MainProvider extends ChangeNotifier {
         ProductDetail? product = getProductDetail(
           detail: detail,
           type: DetailTypes.item,
+          storageVersion: o.storageVersion,
         );
         return normalize(product?.name);
       }).join(' ');
@@ -303,46 +343,55 @@ class MainProvider extends ChangeNotifier {
       ProductDetail? item = getProductDetail(
         detail: orderItem.item,
         type: DetailTypes.item,
+        storageVersion: order.storageVersion,
       );
 
       ProductDetail? material = getProductDetail(
         detail: orderItem.material,
         type: DetailTypes.material,
+        storageVersion: order.storageVersion,
       );
 
       ProductDetail? materialColor = getProductDetail(
         detail: orderItem.materialColor,
         type: DetailTypes.materialColor,
+        storageVersion: order.storageVersion,
       );
 
       ProductDetail? texture = getProductDetail(
         detail: orderItem.texture,
         type: DetailTypes.texture,
+        storageVersion: order.storageVersion,
       );
 
       ProductDetail? pocket = getProductDetail(
         detail: orderItem.pocket,
         type: DetailTypes.pocket,
+        storageVersion: order.storageVersion,
       );
 
       ProductDetail? detail = getProductDetail(
         detail: orderItem.detail,
         type: DetailTypes.detail,
+        storageVersion: order.storageVersion,
       );
 
       ProductDetail? band = getProductDetail(
         detail: orderItem.band,
         type: DetailTypes.band,
+        storageVersion: order.storageVersion,
       );
 
       ProductDetail? bandColor = getProductDetail(
         detail: orderItem.bandColor,
         type: DetailTypes.bandColor,
+        storageVersion: order.storageVersion,
       );
 
       ProductDetail? accessory = getProductDetail(
         detail: orderItem.accessory,
         type: DetailTypes.accessory,
+        storageVersion: order.storageVersion,
       );
 
       String itemText = "";
@@ -422,12 +471,11 @@ class MainProvider extends ChangeNotifier {
   }
 
   void exportAllData() async {
-    int localVersion = await LocalDataService.instance.fetchLocalVersion();
     final localData = LocalData(
       orders: listOrder,
       clients: listClients,
-      storage: storage,
-      storageVersion: localVersion,
+      storages: listStorage,
+      storageVersion: currentVersion,
     );
 
     if (kIsWeb) {
@@ -441,20 +489,115 @@ class MainProvider extends ChangeNotifier {
     final localData = LocalData.fromJson(json);
     listOrder = localData.orders;
     listClients = localData.clients;
-    storage = localData.storage;
+    currentVersion = localData.storageVersion;
+    currentStorage = localData.storages
+        .where((e) => e.version == localData.storageVersion)
+        .first;
     notifyListeners();
     LocalDataService.instance.saveListOrders(listOrder);
     LocalDataService.instance.saveListClients(listClients);
-    LocalDataService.instance
-        .saveStorageLocal(storage, localData.storageVersion);
+    LocalDataService.instance.saveAllStorage(listStorage);
+    LocalDataService.instance.setLocalVersion(currentVersion);
   }
 
   bool orderItemExists(OrderModel order) {
     for (OrderItem item in order.listItems) {
-      if (storage.listItems.where((e) => e.id == item.id).isEmpty) {
+      if (currentStorage.listItems.where((e) => e.id == item.id).isEmpty) {
         return false;
       }
     }
     return true;
+  }
+
+  Future<void> addStorageFromCsv(String csvData) async {
+    Storage storage = Storage.empty();
+    storage.version = currentVersion + 1;
+
+    final converter = CsvToListConverter(fieldDelimiter: ',');
+    final List<List<dynamic>> rows;
+
+    try {
+      rows = converter.convert(csvData);
+    } catch (e) {
+      throw Exception("CSV mal formatado");
+    }
+
+    final itemNames = <String>{};
+    final materialNames = <String>{};
+    final materialColorNames = <String>{};
+    final textureNames = <String>{};
+    final pocketNames = <String>{};
+    final detailNames = <String>{};
+    final bandNames = <String>{};
+    final bandColorNames = <String>{};
+    final accessoryNames = <String>{};
+
+    for (final row in rows.skip(1)) {
+      // Validação básica para garantir que a linha tem colunas suficientes
+      if (row.length < 9) {
+        continue; // Pula linhas mal formatadas ou vazias
+      }
+
+      // Função auxiliar interna para adicionar ao Set se não for nulo/vazio
+      void addToSet(Set<String> targetSet, dynamic cellValue) {
+        if (cellValue != null) {
+          final value = cellValue.toString().trim();
+          if (value.isNotEmpty) {
+            targetSet.add(value);
+          }
+        }
+      }
+
+      addToSet(itemNames, row[0]);
+      addToSet(materialNames, row[1]);
+      addToSet(materialColorNames, row[2]);
+      addToSet(textureNames, row[3]);
+      addToSet(pocketNames, row[4]);
+      addToSet(detailNames, row[5]);
+      addToSet(bandNames, row[6]);
+      addToSet(bandColorNames, row[7]);
+      addToSet(accessoryNames, row[8]);
+
+      ProductDetail createDetail(String name) {
+        return ProductDetail(
+          id: Uuid().v4(),
+          code: '',
+          name: name,
+          obs: '',
+          nameInner: null,
+        );
+      }
+
+      storage.listItems = itemNames.map(createDetail).toList();
+      storage.listMaterials = materialNames.map(createDetail).toList();
+      storage.listMaterialColors =
+          materialColorNames.map(createDetail).toList();
+      storage.listTextures = textureNames.map(createDetail).toList();
+      storage.listPockets = pocketNames.map(createDetail).toList();
+      storage.listDetails = detailNames.map(createDetail).toList();
+      storage.listBands = bandNames.map(createDetail).toList();
+      storage.listBandColors = bandColorNames.map(createDetail).toList();
+      storage.listAccessories = accessoryNames.map(createDetail).toList();
+    }
+
+    listStorage.add(storage);
+    currentVersion = storage.version;
+    currentStorage = storage;
+
+    notifyListeners();
+
+    LocalDataService.instance.saveAllStorage(listStorage);
+    LocalDataService.instance.setLocalVersion(currentVersion);
+  }
+
+  void changeStorage(Storage storage) {
+    currentVersion = storage.version;
+    currentStorage = storage;
+    LocalDataService.instance.setLocalVersion(currentVersion);
+    notifyListeners();
+  }
+
+  Storage getStorageByVersion(int storageVersion) {
+    return listStorage.firstWhere((e) => e.version == storageVersion);
   }
 }

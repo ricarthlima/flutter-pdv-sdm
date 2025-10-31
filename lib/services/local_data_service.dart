@@ -9,7 +9,8 @@ import '../models/person_client.dart';
 
 abstract class _PrefsKeys {
   static const String version = "LOCAL_VERSION";
-  static const String storage = "LOCAL_DATA";
+  // static const String storage = "LOCAL_DATA";
+  static const String storages = "LOCAL_STORAGES";
   static const String orders = "LOCAL_ORDERS";
   static const String persons = "LOCAL_PERSONS";
 }
@@ -24,22 +25,52 @@ class LocalDataService {
     return prefs.getInt(_PrefsKeys.version) ?? 0;
   }
 
-  // STORAGE: Dados dos produtos
-  Future<void> saveStorageLocal(Storage data, int version) async {
+  Future<void> setLocalVersion(int version) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setInt(_PrefsKeys.version, version);
-    prefs.setString(_PrefsKeys.storage, data.toJson());
   }
 
-  Future<Storage> fetchStorageFromLocal() async {
+  // // STORAGE: Dados dos produtos
+  // Future<void> saveStorageLocal(Storage data, int version) async {
+  //   SharedPreferences prefs = await SharedPreferences.getInstance();
+  //   prefs.setInt(_PrefsKeys.version, version);
+  //   prefs.setString(_PrefsKeys.storage, data.toJson());
+  // }
+
+  // Future<Storage> fetchStorageFromLocal() async {
+  //   SharedPreferences prefs = await SharedPreferences.getInstance();
+  //   String? query = prefs.getString(_PrefsKeys.storage);
+
+  //   if (query != null) {
+  //     return Storage.fromJson(query);
+  //   } else {
+  //     return _fromAsset();
+  //   }
+  // }
+
+  Future<List<Storage>> fetchAllStorageFromLocal() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String? query = prefs.getString(_PrefsKeys.storage);
+    List<String>? query = prefs.getStringList(_PrefsKeys.storages);
 
     if (query != null) {
-      return Storage.fromJson(query);
+      List<Storage> listStorage = [];
+      for (String str in query) {
+        listStorage.add(Storage.fromJson(str));
+      }
+      listStorage.sort((a, b) => a.version.compareTo(b.version));
+      return listStorage;
     } else {
-      return _fromAsset();
+      return [await _fromAsset()];
     }
+  }
+
+  Future<void> saveAllStorage(List<Storage> listStorage) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setStringList(
+        _PrefsKeys.storages,
+        listStorage.map((storage) {
+          return storage.toJson();
+        }).toList());
   }
 
   Future<Storage> _fromAsset() async {

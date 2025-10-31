@@ -9,26 +9,26 @@ import 'person_client.dart';
 class LocalData {
   List<OrderModel> orders;
   List<PersonClient> clients;
-  Storage storage;
+  List<Storage> storages;
   int storageVersion;
 
   LocalData({
     required this.orders,
     required this.clients,
-    required this.storage,
+    required this.storages,
     required this.storageVersion,
   });
 
   LocalData copyWith({
     List<OrderModel>? orders,
     List<PersonClient>? clients,
-    Storage? storage,
+    List<Storage>? storages,
     int? storageVersion,
   }) {
     return LocalData(
       orders: orders ?? this.orders,
       clients: clients ?? this.clients,
-      storage: storage ?? this.storage,
+      storages: storages ?? this.storages,
       storageVersion: storageVersion ?? this.storageVersion,
     );
   }
@@ -37,7 +37,7 @@ class LocalData {
     return {
       'orders': orders.map((x) => x.toMap()).toList(),
       'clients': clients.map((x) => x.toMap()).toList(),
-      'storage': storage.toMap(),
+      'storages': storages.map((x) => x.toMap()).toList(),
       'storageVersion': storageVersion,
     };
   }
@@ -48,7 +48,8 @@ class LocalData {
           map['orders']?.map((x) => OrderModel.fromMap(x))),
       clients: List<PersonClient>.from(
           map['clients']?.map((x) => PersonClient.fromMap(x))),
-      storage: Storage.fromMap(map['storage']),
+      storages:
+          List<Storage>.from(map['storages']?.map((x) => Storage.fromMap(x))),
       storageVersion: map['storageVersion']?.toInt() ?? 0,
     );
   }
@@ -60,7 +61,7 @@ class LocalData {
 
   @override
   String toString() {
-    return 'LocalData(orders: $orders, clients: $clients, storage: $storage, storageVersion: $storageVersion)';
+    return 'LocalData(orders: $orders, clients: $clients, storages: $storages, storageVersion: $storageVersion)';
   }
 
   @override
@@ -70,7 +71,7 @@ class LocalData {
     return other is LocalData &&
         listEquals(other.orders, orders) &&
         listEquals(other.clients, clients) &&
-        other.storage == storage &&
+        listEquals(other.storages, storages) &&
         other.storageVersion == storageVersion;
   }
 
@@ -78,7 +79,7 @@ class LocalData {
   int get hashCode {
     return orders.hashCode ^
         clients.hashCode ^
-        storage.hashCode ^
+        storages.hashCode ^
         storageVersion.hashCode;
   }
 }

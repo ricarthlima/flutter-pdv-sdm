@@ -106,14 +106,24 @@ Future<Uint8List> _buildOrderPdf(
         ],
       );
 
-  String pdName(OrderDetail d, DetailTypes t, MainProvider p) {
-    final pd = p.getProductDetail(detail: d, type: t);
+  String pdName(
+    OrderDetail d,
+    DetailTypes t,
+    MainProvider p,
+    OrderModel o,
+  ) {
+    final pd = p.getProductDetail(
+        detail: d, type: t, storageVersion: o.storageVersion);
     final String n = (pd?.name ?? d.obs).toString();
     return n.trim();
   }
 
-  List<pw.Widget> itemRows(OrderItem it, MainProvider p) {
-    final left = pdName(it.item, DetailTypes.item, p).toUpperCase();
+  List<pw.Widget> itemRows(
+    OrderItem it,
+    MainProvider p,
+    OrderModel o,
+  ) {
+    final left = pdName(it.item, DetailTypes.item, p, o).toUpperCase();
     final right = it.nameEmbroidered.trim().isEmpty
         ? null
         : (() {
@@ -126,27 +136,27 @@ Future<Uint8List> _buildOrderPdf(
           })();
 
     final spec = <String>[];
-    final mat = pdName(it.material, DetailTypes.material, p);
-    final col = pdName(it.materialColor, DetailTypes.materialColor, p);
+    final mat = pdName(it.material, DetailTypes.material, p, o);
+    final col = pdName(it.materialColor, DetailTypes.materialColor, p, o);
     if (mat.isNotEmpty) spec.add(mat.toUpperCase());
     if (col.isNotEmpty) spec.add('C/ FAIXA ${col.toUpperCase()}');
 
-    final band = pdName(it.band, DetailTypes.band, p);
+    final band = pdName(it.band, DetailTypes.band, p, o);
     if (band.isNotEmpty) spec.add('C/ ${band.toUpperCase()}');
 
-    final bandColor = pdName(it.bandColor, DetailTypes.bandColor, p);
+    final bandColor = pdName(it.bandColor, DetailTypes.bandColor, p, o);
     if (bandColor.isNotEmpty) spec.add(bandColor.toUpperCase());
 
-    final texture = pdName(it.texture, DetailTypes.texture, p);
+    final texture = pdName(it.texture, DetailTypes.texture, p, o);
     if (texture.isNotEmpty) spec.add('C/ ${texture.toUpperCase()}');
 
-    final pocket = pdName(it.pocket, DetailTypes.pocket, p);
+    final pocket = pdName(it.pocket, DetailTypes.pocket, p, o);
     if (pocket.isNotEmpty) spec.add('C/ ${pocket.toUpperCase()}');
 
-    final detail = pdName(it.detail, DetailTypes.detail, p);
+    final detail = pdName(it.detail, DetailTypes.detail, p, o);
     if (detail.isNotEmpty) spec.add('C/ ${detail.toUpperCase()}');
 
-    final accessory = pdName(it.accessory, DetailTypes.accessory, p);
+    final accessory = pdName(it.accessory, DetailTypes.accessory, p, o);
     if (accessory.isNotEmpty) spec.add('C/ ${accessory.toUpperCase()}');
 
     return [
@@ -292,7 +302,7 @@ Future<Uint8List> _buildOrderPdf(
                   ]),
                   pw.Divider(),
                   ...order.listItems.expand(
-                    (element) => itemRows(element, mainProvider),
+                    (element) => itemRows(element, mainProvider, order),
                   ),
                 ],
               ),

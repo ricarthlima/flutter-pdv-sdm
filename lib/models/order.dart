@@ -30,6 +30,8 @@ class OrderModel {
 
   String obs;
 
+  int storageVersion;
+
   DateTime createdAt;
   DateTime updatedAt;
 
@@ -47,6 +49,7 @@ class OrderModel {
     required this.listItems,
     required this.payment,
     required this.obs,
+    required this.storageVersion,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -65,6 +68,7 @@ class OrderModel {
     List<OrderItem>? listItems,
     Payment? payment,
     String? obs,
+    int? storageVersion,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -83,6 +87,7 @@ class OrderModel {
       listItems: listItems ?? this.listItems,
       payment: payment ?? this.payment,
       obs: obs ?? this.obs,
+      storageVersion: storageVersion ?? this.storageVersion,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
@@ -103,6 +108,7 @@ class OrderModel {
       'listItems': listItems.map((x) => x.toMap()).toList(),
       'payment': payment.toMap(),
       'obs': obs,
+      'storageVersion': storageVersion,
       'createdAt': createdAt.millisecondsSinceEpoch,
       'updatedAt': updatedAt.millisecondsSinceEpoch,
     };
@@ -126,6 +132,7 @@ class OrderModel {
           map['listItems']?.map((x) => OrderItem.fromMap(x))),
       payment: Payment.fromMap(map['payment']),
       obs: map['obs'] ?? '',
+      storageVersion: map['storageVersion'] ?? 0,
       createdAt: DateTime.fromMillisecondsSinceEpoch(map['createdAt']),
       updatedAt: DateTime.fromMillisecondsSinceEpoch(map['updatedAt']),
     );

@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import '../models/product_detail.dart';
 
 class Storage {
+  int version = 0;
   List<ProductDetail> listItems = [];
   List<ProductDetail> listMaterials = [];
   List<ProductDetail> listMaterialColors = [];
@@ -15,10 +16,12 @@ class Storage {
   List<ProductDetail> listBands = [];
   List<ProductDetail> listBandColors = [];
   List<ProductDetail> listAccessories = [];
+  DateTime createdAt = DateTime.now();
 
   Storage.empty();
 
   Storage({
+    required this.version,
     required this.listItems,
     required this.listMaterials,
     required this.listMaterialColors,
@@ -28,9 +31,11 @@ class Storage {
     required this.listBands,
     required this.listBandColors,
     required this.listAccessories,
+    required this.createdAt,
   });
 
   Storage copyWith({
+    int? version,
     List<ProductDetail>? listItems,
     List<ProductDetail>? listMaterials,
     List<ProductDetail>? listMaterialColors,
@@ -40,8 +45,10 @@ class Storage {
     List<ProductDetail>? listBands,
     List<ProductDetail>? listBandColors,
     List<ProductDetail>? listAccessories,
+    DateTime? createdAt,
   }) {
     return Storage(
+      version: version ?? this.version,
       listItems: listItems ?? this.listItems,
       listMaterials: listMaterials ?? this.listMaterials,
       listMaterialColors: listMaterialColors ?? this.listMaterialColors,
@@ -51,11 +58,13 @@ class Storage {
       listBands: listBands ?? this.listBands,
       listBandColors: listBandColors ?? this.listBandColors,
       listAccessories: listAccessories ?? this.listAccessories,
+      createdAt: createdAt ?? this.createdAt,
     );
   }
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
+      'version': version,
       'listItems': listItems.map((x) => x.toMap()).toList(),
       'listMaterials': listMaterials.map((x) => x.toMap()).toList(),
       'listMaterialColors': listMaterialColors.map((x) => x.toMap()).toList(),
@@ -65,11 +74,13 @@ class Storage {
       'listBands': listBands.map((x) => x.toMap()).toList(),
       'listBandColors': listBandColors.map((x) => x.toMap()).toList(),
       'listAccessories': listAccessories.map((x) => x.toMap()).toList(),
+      'createdAt': createdAt.toString(),
     };
   }
 
   factory Storage.fromMap(Map<String, dynamic> map) {
     return Storage(
+      version: map['version'] ?? 0,
       listItems: List<ProductDetail>.from(
         (map['listItems'] as List<dynamic>).map(
           (x) => ProductDetail.fromMap(x as Map<String, dynamic>),
@@ -115,6 +126,9 @@ class Storage {
           (x) => ProductDetail.fromMap(x as Map<String, dynamic>),
         ),
       ),
+      createdAt: (map['createdAt'] != null)
+          ? DateTime.parse(map['createdAt'])
+          : DateTime.now(),
     );
   }
 

@@ -25,6 +25,9 @@ class HomeListItemWidget extends StatelessWidget {
     final mainProvider = context.read<MainProvider>();
 
     return ListTile(
+      onTap: () {
+        showUpinsertOrderDialog(context, editModel: orderModel);
+      },
       title: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,7 +52,7 @@ class HomeListItemWidget extends StatelessWidget {
           ),
           for (OrderItem item in orderModel.listItems)
             Text(
-              "  - ${item.amount} x ${mainProvider.getProductDetail(detail: item.item, type: DetailTypes.item)!.name} ${mainProvider.getProductDetail(detail: item.material, type: DetailTypes.material)!.name} ${mainProvider.getProductDetail(detail: item.materialColor, type: DetailTypes.materialColor)!.name} | ${mainProvider.getProductDetail(detail: item.accessory, type: DetailTypes.accessory)!.name}",
+              "  - ${item.amount} x ${mainProvider.getProductDetail(detail: item.item, type: DetailTypes.item, storageVersion: orderModel.storageVersion)!.name} ${mainProvider.getProductDetail(detail: item.material, type: DetailTypes.material, storageVersion: orderModel.storageVersion)!.name} ${mainProvider.getProductDetail(detail: item.materialColor, type: DetailTypes.materialColor, storageVersion: orderModel.storageVersion)!.name} | ${mainProvider.getProductDetail(detail: item.accessory, type: DetailTypes.accessory, storageVersion: orderModel.storageVersion)!.name}",
               style: Theme.of(
                 context,
               ).textTheme.bodySmall?.copyWith(color: AppColors.textDark),
@@ -58,7 +61,7 @@ class HomeListItemWidget extends StatelessWidget {
         ],
       ),
       subtitle: SelectableText(
-        "Última edição: ${DateFormat("d 'de' MMMM 'de' yyyy 'às' HH:mm", "pt_BR").format(orderModel.updatedAt)} | ID: ${orderModel.id.substring(0, 6).toUpperCase()}",
+        "Última edição: ${DateFormat("d 'de' MMMM 'de' yyyy 'às' HH:mm", "pt_BR").format(orderModel.updatedAt)} | ID: ${orderModel.id.substring(0, 6).toUpperCase()} | Versão da base de dados: ${orderModel.storageVersion}",
       ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,

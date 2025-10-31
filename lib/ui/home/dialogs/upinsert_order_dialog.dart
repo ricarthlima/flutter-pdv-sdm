@@ -75,6 +75,7 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
     isSameAddress: true,
     listItems: [],
     payment: Payment(),
+    storageVersion: 0,
     createdAt: DateTime.now(),
     updatedAt: DateTime.now(),
     obs: "",
@@ -132,8 +133,12 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
           _stateController.text = widget.editModel!.deliverAddress!.state;
         }
 
+        orderModel.storageVersion = widget.editModel!.storageVersion;
+
         _obsController.text = widget.editModel!.obs;
         setState(() {});
+      } else {
+        orderModel.storageVersion = context.read<MainProvider>().currentVersion;
       }
     });
     super.initState();
@@ -181,6 +186,16 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                                     ),
                                   ),
                                   TextSpan(text: widget.editModel!.id),
+                                  TextSpan(text: ' | '),
+                                  TextSpan(
+                                    text: "Versão da base de dados: ",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                      text: widget.editModel!.storageVersion
+                                          .toString()),
                                 ],
                                 style: Theme.of(context)
                                     .textTheme
@@ -280,8 +295,10 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                                         Text(" x "),
                                         Flexible(
                                             child: MarkdownBody(
-                                          data: mainProvider
-                                              .orderItemToMarkdown(item),
+                                          data:
+                                              mainProvider.orderItemToMarkdown(
+                                                  item,
+                                                  orderModel.storageVersion),
                                           styleSheet: MarkdownStyleSheet(
                                             p: TextStyle(
                                               fontSize: 14,
@@ -707,7 +724,8 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
   }
 
   void addItem() async {
-    OrderItem? item = await showUpinsertItemDialog(context);
+    OrderItem? item = await showUpinsertItemDialog(context,
+        storageVersion: widget.editModel?.storageVersion);
     if (item != null) {
       setState(() {
         orderModel.listItems.add(item);

@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_lilibaby/ui/settings/presentation/pages/settings_page.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import '../../../providers/main_provider.dart';
 import '../../../services/local_data_service.dart';
-import '../../_core/snackbars.dart';
-import 'package:provider/provider.dart';
 
-import '../../../_core/helpers/export_import_json_file.dart';
 import '../../_core/widgets/iconed_widget.dart';
 
 class HomeDrawer extends StatelessWidget {
@@ -13,8 +10,6 @@ class HomeDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mainProvider = context.watch<MainProvider>();
-
     return Drawer(
       width: 500,
       child: Padding(
@@ -33,49 +28,13 @@ class HomeDrawer extends StatelessWidget {
                       'assets/images/logo-brown.png',
                       height: 100,
                     ),
-                    Text(
-                      "Gerenciamento de dados",
-                      style: Theme.of(context).textTheme.titleSmall,
-                    ),
                     ListTile(
-                      leading: Icon(Icons.list),
-                      title: Text("Gerenciar produtos"),
-                      dense: true,
+                      leading: Icon(Icons.settings),
+                      title: Text("Configurações"),
                       onTap: () {
-                        //TODO: Gerenciar produtos junto ao Firebase
-                        showWipSnackbar(context);
+                        showSettingsDialog(context);
                       },
                     ),
-                    ListTile(
-                      leading: Icon(Icons.person),
-                      title: Text("Ver dados dos clientes"),
-                      dense: true,
-                      onTap: () {
-                        //TODO: Tela de dados dos clientes
-                        showWipSnackbar(context);
-                      },
-                    ),
-                    ListTile(
-                      leading: Icon(Icons.upload),
-                      title: Text("Exportar dados"),
-                      dense: true,
-                      onTap: () {
-                        mainProvider.exportAllData();
-                      },
-                    ),
-                    ListTile(
-                      leading: Icon(Icons.download),
-                      title: Text("Importar dados"),
-                      dense: true,
-                      onTap: () async {
-                        String? result = await pickAndReadJson();
-                        if (result != null) {
-                          mainProvider.importAllData(result);
-                        }
-                      },
-                    ),
-                    Divider(),
-                    //TODO: Comportamentos aqui
                     Text(
                       "Informações úteis",
                       style: Theme.of(context).textTheme.titleSmall,

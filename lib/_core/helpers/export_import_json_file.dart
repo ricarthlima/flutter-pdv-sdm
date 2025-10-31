@@ -61,3 +61,19 @@ Future<String?> pickAndReadJson() async {
   // Lê o conteúdo como string (UTF-8)
   return await file.readAsString(encoding: utf8);
 }
+
+Future<String?> pickAndReadCsv() async {
+  final XTypeGroup typeGroup = const XTypeGroup(
+    label: 'CSV', // Mudou aqui
+    extensions: ['csv'], // E aqui
+  );
+
+  final XFile? file = await openFile(
+    acceptedTypeGroups: [typeGroup],
+    confirmButtonText: 'Abrir',
+  );
+
+  if (file == null) return null;
+
+  return await file.readAsString(encoding: utf8);
+}

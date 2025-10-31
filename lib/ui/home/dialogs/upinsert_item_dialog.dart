@@ -19,13 +19,17 @@ import 'widgets/product_detail_select_item.dart';
 Future<OrderItem?> showUpinsertItemDialog(
   BuildContext context, {
   OrderItem? editModel,
+  int? storageVersion,
 }) {
   return showDialog<OrderItem?>(
     context: context,
     builder: (context) {
       return Dialog(
         shape: RoundedRectangleBorder(side: BorderSide.none),
-        child: _AddOrderDialog(editModel: editModel),
+        child: _AddOrderDialog(
+          editModel: editModel,
+          storageVersion: storageVersion ?? 0,
+        ),
       );
     },
   );
@@ -33,7 +37,8 @@ Future<OrderItem?> showUpinsertItemDialog(
 
 class _AddOrderDialog extends StatefulWidget {
   final OrderItem? editModel;
-  const _AddOrderDialog({this.editModel});
+  final int storageVersion;
+  const _AddOrderDialog({this.editModel, required this.storageVersion});
 
   @override
   State<_AddOrderDialog> createState() => __AddOrderDialogState();
@@ -81,54 +86,63 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
         selectedItem = mc.getProductDetail(
           detail: edit.item,
           type: DetailTypes.item,
+          storageVersion: widget.storageVersion,
         );
         itemObsController.text = edit.item.obs;
 
         selectedMaterial = mc.getProductDetail(
           detail: edit.material,
           type: DetailTypes.material,
+          storageVersion: widget.storageVersion,
         );
         materialObsController.text = edit.material.obs;
 
         selectedMaterialColor = mc.getProductDetail(
           detail: edit.materialColor,
           type: DetailTypes.materialColor,
+          storageVersion: widget.storageVersion,
         );
         materialColorObsController.text = edit.materialColor.obs;
 
         selectedTexture = mc.getProductDetail(
           detail: edit.texture,
           type: DetailTypes.texture,
+          storageVersion: widget.storageVersion,
         );
         textureObsController.text = edit.texture.obs;
 
         selectedPocket = mc.getProductDetail(
           detail: edit.pocket,
           type: DetailTypes.pocket,
+          storageVersion: widget.storageVersion,
         );
         pocketObsController.text = edit.pocket.obs;
 
         selectedDetail = mc.getProductDetail(
           detail: edit.detail,
           type: DetailTypes.detail,
+          storageVersion: widget.storageVersion,
         );
         detailObsController.text = edit.detail.obs;
 
         selectedBand = mc.getProductDetail(
           detail: edit.band,
           type: DetailTypes.band,
+          storageVersion: widget.storageVersion,
         );
         bandObsController.text = edit.band.obs;
 
         selectedBandColor = mc.getProductDetail(
           detail: edit.bandColor,
           type: DetailTypes.bandColor,
+          storageVersion: widget.storageVersion,
         );
         bandColorObsController.text = edit.bandColor.obs;
 
         selectedAccessory = mc.getProductDetail(
           detail: edit.accessory,
           type: DetailTypes.accessory,
+          storageVersion: widget.storageVersion,
         );
         accessoryObsController.text = edit.accessory.obs;
 
@@ -149,7 +163,7 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
   @override
   Widget build(BuildContext context) {
     final mainController = context.watch<MainProvider>();
-    Storage data = mainController.storage;
+    Storage data = mainController.getStorageByVersion(widget.storageVersion);
 
     return SizedBox(
       width: min(650, width(context)),
