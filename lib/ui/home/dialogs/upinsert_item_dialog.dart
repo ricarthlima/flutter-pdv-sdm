@@ -209,6 +209,7 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                               ),
                               textAlign: TextAlign.start,
                             ),
+                          Text("Versão da base de dados: ${data.version}"),
                           Text(
                             "Detalhes do item",
                             style: Theme.of(context).textTheme.titleSmall,

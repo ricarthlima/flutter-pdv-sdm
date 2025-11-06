@@ -75,5 +75,6 @@ Future<String?> pickAndReadCsv() async {
 
   if (file == null) return null;
 
-  return await file.readAsString(encoding: utf8);
+  String result = await file.readAsString(encoding: utf8);
+  return result;
 }

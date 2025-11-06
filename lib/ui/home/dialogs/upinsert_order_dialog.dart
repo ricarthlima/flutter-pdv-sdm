@@ -724,8 +724,10 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
   }
 
   void addItem() async {
-    OrderItem? item = await showUpinsertItemDialog(context,
-        storageVersion: widget.editModel?.storageVersion);
+    OrderItem? item = await showUpinsertItemDialog(
+      context,
+      storageVersion: orderModel.storageVersion,
+    );
     if (item != null) {
       setState(() {
         orderModel.listItems.add(item);
@@ -743,6 +745,7 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
     OrderItem? editedItem = await showUpinsertItemDialog(
       context,
       editModel: item,
+      storageVersion: orderModel.storageVersion,
     );
     if (editedItem != null) {
       setState(() {

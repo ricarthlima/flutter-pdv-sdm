@@ -101,7 +101,8 @@ class _SettingsPageState extends State<SettingsPage>
                     contentPadding: EdgeInsets.zero,
                     trailing: IconButton(
                         onPressed: () {
-                          showUpinsertItemDialog(context);
+                          showUpinsertItemDialog(context,
+                              storageVersion: storage.version);
                         },
                         tooltip: "Visualizar",
                         icon: Icon(Icons.visibility)),
