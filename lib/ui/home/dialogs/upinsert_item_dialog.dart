@@ -408,8 +408,7 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                   SizedBox(height: 16),
                   if (!(selectedItem != null &&
                       selectedMaterial != null &&
-                      selectedMaterialColor != null &&
-                      selectedAccessory != null))
+                      selectedMaterialColor != null))
                     Text(
                       "Adicione OBRIGATORIAMENTE o item, seu material, a cor do material e o acessório.",
                       textAlign: TextAlign.center,
@@ -422,8 +421,7 @@ class __AddOrderDialogState extends State<_AddOrderDialog> {
                   ElevatedButton.icon(
                     onPressed: (selectedItem == null ||
                             selectedMaterial == null ||
-                            selectedMaterialColor == null ||
-                            selectedAccessory == null)
+                            selectedMaterialColor == null)
                         ? null
                         : () {
                             onSave();
